@@ -1,0 +1,4367 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LumaLingo — Belajar Bahasa Interaktif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       THEME & DESIGN TOKENS (Upgraded Vibrant Palette)
+       ===================================================================== */
+    :root {
+      --bg: #f4f2ff;
+      --bg-card: #ffffff;
+      --bg-soft: #ede9fe;
+      --bg-muted: #f7f6fc;
+      --border: #e3ddf8;
+      --border-strong: #cfc5f5;
+
+      --text: #221c42;
+      --text-soft: #6e678f;
+      --text-muted: #9891b8;
+
+      --primary: #6c5ce7;
+      --primary-dark: #4f3fc4;
+      --primary-light: #efecff;
+
+      --mint: #00c99a;
+      --mint-dark: #009c76;
+      --mint-light: #e2fbf4;
+
+      --coral: #ff6b4a;
+      --coral-dark: #dd4a29;
+      --coral-light: #fff0ec;
+
+      --amber: #ffb829;
+      --amber-dark: #d99100;
+      --amber-light: #fff7e0;
+
+      --rose: #ff477e;
+      --rose-dark: #d4265b;
+      --rose-light: #ffecf2;
+
+      --sky: #1cb0f6;
+      --sky-dark: #0b8bc9;
+      --sky-light: #e5f6ff;
+
+      --radius-sm: 12px;
+      --radius: 18px;
+      --radius-lg: 24px;
+      --radius-xl: 30px;
+
+      --shadow-card: 0 6px 20px rgba(79, 63, 196, 0.08);
+      --shadow-float: 0 14px 36px rgba(79, 63, 196, 0.16);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(108, 92, 231, 0.14), transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(255, 107, 74, 0.13), transparent 34%),
+        radial-gradient(circle at 80% 88%, rgba(0, 201, 154, 0.12), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    /* =====================================================================
+       APP SHELL (Mobile-first Native Feel + Crisp Desktop Presentation)
+       ===================================================================== */
+    .app-shell {
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .desktop-sidebar {
+      display: none;
+    }
+
+    .device-stage {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100dvh;
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 20px 60px rgba(41, 30, 102, 0.12);
+    }
+
+    @media (min-width: 900px) {
+      .app-shell {
+        padding: 20px;
+        gap: 22px;
+        align-items: flex-start;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .desktop-sidebar {
+        display: flex;
+        flex-direction: column;
+        width: 245px;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        border: 2px solid var(--border);
+        border-radius: var(--radius-xl);
+        padding: 20px 14px;
+        position: sticky;
+        top: 20px;
+        box-shadow: var(--shadow-card);
+        gap: 8px;
+      }
+
+      .desktop-sidebar.hidden-sidebar {
+        display: none;
+      }
+
+      .device-stage {
+        max-width: 680px;
+        min-height: calc(100dvh - 40px);
+        border-radius: var(--radius-xl);
+        border: 2px solid var(--border);
+        overflow: hidden;
+      }
+
+      .bottom-nav {
+        display: none !important;
+      }
+
+      .view-scroll {
+        padding-bottom: 32px !important;
+      }
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px 16px;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .sidebar-brand-dot {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--primary), #8b7bff);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 0 var(--primary-dark);
+      flex-shrink: 0;
+    }
+
+    .side-nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid transparent;
+      border-radius: 16px;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      text-align: left;
+    }
+
+    .side-nav-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      transform: translateX(4px);
+    }
+
+    .side-nav-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: #c5bcff;
+      box-shadow: 0 3px 0 #d5ceff;
+    }
+
+    .side-nav-btn .ico {
+      font-size: 1.25rem;
+      width: 28px;
+      text-align: center;
+    }
+
+    /* =====================================================================
+       CHUNK 3D BUTTONS & ANIMATIONS
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 16px;
+      padding: 14px 20px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, filter 0.15s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(3px) !important;
+      box-shadow: 0 1px 0 transparent !important;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      filter: grayscale(0.25);
+    }
+
+    .btn-block { width: 100%; }
+    .btn-sm { padding: 9px 14px; font-size: 0.82rem; border-radius: 13px; text-transform: none; letter-spacing: 0; }
+    .btn-lg { padding: 16px 24px; font-size: 1.02rem; border-radius: 18px; }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #7e6ff5, var(--primary));
+      color: #fff;
+      box-shadow: 0 5px 0 var(--primary-dark);
+    }
+
+    .btn-mint {
+      background: linear-gradient(180deg, #16dda9, var(--mint));
+      color: #fff;
+      box-shadow: 0 5px 0 var(--mint-dark);
+    }
+
+    .btn-coral {
+      background: linear-gradient(180deg, #ff8163, var(--coral));
+      color: #fff;
+      box-shadow: 0 5px 0 var(--coral-dark);
+    }
+
+    .btn-sky {
+      background: linear-gradient(180deg, #3ac0ff, var(--sky));
+      color: #fff;
+      box-shadow: 0 5px 0 var(--sky-dark);
+    }
+
+    .btn-amber {
+      background: linear-gradient(180deg, #ffca52, var(--amber));
+      color: #4a3000;
+      box-shadow: 0 5px 0 var(--amber-dark);
+    }
+
+    .btn-rose {
+      background: linear-gradient(180deg, #ff6392, var(--rose));
+      color: #fff;
+      box-shadow: 0 5px 0 var(--rose-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 2px solid var(--border-strong);
+      box-shadow: 0 4px 0 var(--border);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-soft);
+      box-shadow: none;
+      text-transform: none;
+      padding: 10px 14px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-soft);
+      color: var(--primary);
+    }
+
+    .btn-google {
+      background: #fff;
+      color: #2b2740;
+      border: 2px solid #dfdbe8;
+      box-shadow: 0 4px 0 #d4cfe3;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .btn-apple {
+      background: #1c192b;
+      color: #fff;
+      box-shadow: 0 4px 0 #09080f;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    /* Keyframe Animations for Mascots, Cards & Micro-interactions */
+    @keyframes floatBounce {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-7deg) scale(1.04); }
+      40% { transform: rotate(7deg) scale(1.04); }
+      60% { transform: rotate(-4deg) scale(1.02); }
+      80% { transform: rotate(4deg) scale(1.02); }
+    }
+
+    @keyframes happyJump {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      20% { transform: translateY(4px) scale(1.08, 0.92); }
+      50% { transform: translateY(-20px) scale(0.95, 1.08); }
+      75% { transform: translateY(-4px) scale(1.04, 0.96); }
+    }
+
+    @keyframes shakeNo {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px) rotate(-2deg); }
+      40%, 80% { transform: translateX(8px) rotate(2deg); }
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes wingFlap {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-16deg); }
+    }
+
+    @keyframes wingFlapR {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(16deg); }
+    }
+
+    @keyframes blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.88) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(108, 92, 231, 0.45); }
+      70% { box-shadow: 0 0 0 12px rgba(108, 92, 231, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(108, 92, 231, 0); }
+    }
+
+    @keyframes waveBar {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0.1; }
+    }
+
+    .anim-float { animation: floatBounce 3.2s ease-in-out infinite; }
+    .anim-wiggle { animation: wiggle 2.6s ease-in-out infinite; }
+    .anim-jump { animation: happyJump 0.9s ease infinite; }
+    .anim-shake { animation: shakeNo 0.45s ease; }
+    .anim-pop { animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .anim-bob { animation: gentleBob 2.4s ease-in-out infinite; }
+
+    .mascot-wrap {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .mascot-wrap:hover svg {
+      animation: wiggle 0.65s ease;
+    }
+
+    .mascot-svg .wing-l {
+      transform-origin: 28px 64px;
+      animation: wingFlap 2s ease-in-out infinite;
+    }
+
+    .mascot-svg .wing-r {
+      transform-origin: 92px 64px;
+      animation: wingFlapR 2s ease-in-out infinite;
+    }
+
+    .mascot-svg .eye-group {
+      transform-origin: 60px 46px;
+      animation: blink 4.2s ease-in-out infinite;
+    }
+
+    .illus-svg {
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: gentleBob 3.1s ease-in-out infinite;
+    }
+
+    .card-hover {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(79, 63, 196, 0.14);
+      border-color: #b7abff;
+    }
+
+    .card-hover:hover .illus-svg {
+      animation: wiggle 0.6s ease;
+      transform: scale(1.08);
+    }
+
+    /* =====================================================================
+       SCREENS & LAYOUT
+       ===================================================================== */
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      min-height: 100%;
+    }
+
+    .screen.active {
+      display: flex;
+      animation: popIn 0.28s ease;
+    }
+
+    .onboard-pad {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 22px calc(24px + var(--safe-bottom));
+    }
+
+    .top-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text-soft);
+      font-size: 1.2rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      transform: scale(1.06);
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 15px;
+      background: #ece8fa;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--mint), #2ae8b7);
+      transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    .progress-fill::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 8px;
+      right: 8px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.42);
+    }
+
+    .progress-fill.violet {
+      background: linear-gradient(90deg, var(--primary), #9b8bff);
+    }
+
+    .progress-fill.coral {
+      background: linear-gradient(90deg, var(--coral), #ff9c59);
+    }
+
+    /* Screen 1: Welcome */
+    .welcome-hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      padding: 20px 8px;
+    }
+
+    .brand-title {
+      font-size: 2.35rem;
+      font-weight: 900;
+      margin: 6px 0 0;
+      letter-spacing: -0.03em;
+      background: linear-gradient(135deg, var(--primary), var(--coral));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .welcome-sub {
+      color: var(--text-soft);
+      font-size: 1.05rem;
+      font-weight: 600;
+      max-width: 290px;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 10px;
+      max-width: 340px;
+    }
+
+    .feature-pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    /* Screen 2: Language Picker */
+    .lang-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      padding: 4px 2px 16px;
+      flex: 1;
+    }
+
+    .lang-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 13px 16px;
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      background: #fff;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--border);
+      transition: all 0.16s ease;
+    }
+
+    .lang-row:hover {
+      border-color: #b7abff;
+      transform: translateY(-2px);
+      background: #fbfaff;
+    }
+
+    .lang-row.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 4px 0 #b8adff;
+    }
+
+    .lang-flag {
+      font-size: 1.9rem;
+      line-height: 1;
+    }
+
+    .lang-meta {
+      flex: 1;
+    }
+
+    .lang-name {
+      font-weight: 900;
+      font-size: 1.02rem;
+      color: var(--text);
+    }
+
+    .lang-sub {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      font-weight: 700;
+    }
+
+    .lang-badge {
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 4px 9px;
+      border-radius: 99px;
+      background: var(--mint-light);
+      color: var(--mint-dark);
+    }
+
+    /* Screen 3: Goal Picker */
+    .goal-card {
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 4px 0 var(--border);
+    }
+
+    .goal-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 18px;
+      cursor: pointer;
+      border-bottom: 2px solid #f2effa;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .goal-option:last-child { border-bottom: none; }
+    .goal-option:hover { background: #faf9ff; }
+
+    .goal-option.selected {
+      background: var(--sky-light);
+      color: var(--sky-dark);
+      box-shadow: inset 4px 0 0 var(--sky);
+    }
+
+    .goal-option .label { font-weight: 900; font-size: 1rem; }
+    .goal-option .time { font-weight: 700; font-size: 0.88rem; color: var(--text-soft); }
+    .goal-option.selected .time { color: var(--sky-dark); }
+
+    .mascot-bubble-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 26px 0 auto;
+      padding: 14px 8px;
+    }
+
+    .speech-bubble {
+      background: #fff;
+      border: 2px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+      position: relative;
+      max-width: 210px;
+      box-shadow: 0 4px 0 var(--border);
+      line-height: 1.4;
+    }
+
+    .speech-bubble::before {
+      content: '';
+      position: absolute;
+      left: -10px;
+      top: 50%;
+      transform: translateY(-50%) rotate(45deg);
+      width: 16px;
+      height: 16px;
+      background: #fff;
+      border-left: 2px solid var(--border-strong);
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    /* =====================================================================
+       MAIN APP HEADER & BOTTOM NAV
+       ===================================================================== */
+    .app-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 2px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .lang-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 13px;
+      border: 2px solid var(--border);
+      background: var(--bg-muted);
+      font-weight: 900;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lang-chip:hover {
+      border-color: var(--primary);
+      transform: scale(1.04);
+    }
+
+    .stat-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      padding: 5px 9px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .stat-pill:hover { transform: scale(1.08); }
+    .stat-pill.streak { color: var(--coral-dark); background: var(--coral-light); }
+    .stat-pill.xp { color: #a36a00; background: var(--amber-light); }
+    .stat-pill.hearts { color: var(--rose-dark); background: var(--rose-light); }
+
+    .view-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 16px calc(92px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      border-top: 2px solid var(--border);
+      padding: 8px 6px calc(8px + var(--safe-bottom));
+      z-index: 40;
+    }
+
+    .bnav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 4px;
+      font-size: 0.69rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .bnav-btn .ico { font-size: 1.3rem; line-height: 1.1; }
+    .bnav-btn.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: #c7bdff;
+      transform: translateY(-2px);
+    }
+
+    /* =====================================================================
+       HOME / LEARNING PATH
+       ===================================================================== */
+    .hero-banner {
+      background: linear-gradient(135deg, #6c5ce7 0%, #8e6fff 55%, #ff6b4a 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 0 #4a38bd, 0 14px 28px rgba(108, 92, 231, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::after {
+      content: '';
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      right: -35px;
+      top: -45px;
+      pointer-events: none;
+    }
+
+    .hero-banner h2 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 900; }
+    .hero-banner p { margin: 0; font-size: 0.84rem; opacity: 0.92; font-weight: 600; }
+
+    .goal-mini-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .goal-mini-text { flex: 1; }
+    .goal-mini-text strong { font-size: 0.92rem; display: block; margin-bottom: 5px; }
+
+    .quick-actions-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .mini-tile {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--border);
+      font-weight: 900;
+      font-size: 0.78rem;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .mini-tile .t-ico { font-size: 1.45rem; }
+
+    .unit-header {
+      background: var(--primary-light);
+      border: 2px solid #d2c9ff;
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .unit-header.coral { background: var(--coral-light); border-color: #ffcfc2; }
+    .unit-header.mint { background: var(--mint-light); border-color: #aef0dd; }
+
+    .unit-header h3 { margin: 0; font-size: 1rem; font-weight: 900; color: var(--text); }
+    .unit-header span { font-size: 0.8rem; font-weight: 700; color: var(--text-soft); }
+
+    .lesson-path {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 12px 0;
+      position: relative;
+    }
+
+    .path-node-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .path-node-wrap:nth-child(even) { transform: translateX(46px); }
+    .path-node-wrap:nth-child(3n) { transform: translateX(-44px); }
+
+    .path-node {
+      width: 78px;
+      height: 72px;
+      border-radius: 50%;
+      border: none;
+      display: grid;
+      place-items: center;
+      font-size: 1.9rem;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+    }
+
+    .path-node:hover { transform: translateY(-4px) scale(1.06); }
+    .path-node:active { transform: translateY(4px) scale(0.98); }
+
+    .path-node.unlocked {
+      background: linear-gradient(180deg, #8677ff, var(--primary));
+      box-shadow: 0 7px 0 var(--primary-dark);
+      color: #fff;
+      animation: pulseRing 2.2s infinite;
+    }
+
+    .path-node.completed {
+      background: linear-gradient(180deg, #1de2ae, var(--mint));
+      box-shadow: 0 7px 0 var(--mint-dark);
+      color: #fff;
+    }
+
+    .path-node.coral-node {
+      background: linear-gradient(180deg, #ff8668, var(--coral));
+      box-shadow: 0 7px 0 var(--coral-dark);
+    }
+
+    .path-node.locked {
+      background: #e5e1f0;
+      box-shadow: 0 7px 0 #cbc4dc;
+      color: #968eab;
+    }
+
+    .node-stars {
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      color: var(--amber);
+      height: 14px;
+    }
+
+    .node-label {
+      font-size: 0.8rem;
+      font-weight: 900;
+      color: var(--text);
+      background: #fff;
+      padding: 2px 10px;
+      border-radius: 99px;
+      border: 1.5px solid var(--border);
+    }
+
+    /* =====================================================================
+       LESSON QUIZ SCREEN (Matches Screenshot #4)
+       ===================================================================== */
+    .lesson-screen-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 20px 150px;
+      overflow-y: auto;
+    }
+
+    .q-type-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .q-prompt {
+      font-size: 1.42rem;
+      font-weight: 900;
+      margin: 0 0 16px;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .quiz-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+      margin-top: 6px;
+    }
+
+    .illus-choice {
+      background: #fff;
+      border: 2.5px solid var(--border);
+      border-radius: 22px;
+      padding: 14px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--border);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .illus-choice:hover {
+      border-color: #a99cff;
+      transform: translateY(-4px);
+    }
+
+    .illus-choice:hover .illus-svg {
+      animation: wiggle 0.55s ease;
+      transform: scale(1.1);
+    }
+
+    .illus-choice.selected {
+      border-color: var(--sky);
+      background: var(--sky-light);
+      box-shadow: 0 5px 0 #8bd8fc;
+      color: var(--sky-dark);
+    }
+
+    .illus-choice.correct {
+      border-color: var(--mint);
+      background: var(--mint-light);
+      box-shadow: 0 5px 0 #6ae6c5;
+      color: var(--mint-dark);
+    }
+
+    .illus-choice.wrong {
+      border-color: var(--rose);
+      background: var(--rose-light);
+      box-shadow: 0 5px 0 #ff9ab8;
+      color: var(--rose-dark);
+      animation: shakeNo 0.42s ease;
+    }
+
+    .illus-choice .label {
+      font-weight: 900;
+      font-size: 0.96rem;
+      text-align: center;
+    }
+
+    .text-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .text-opt {
+      background: #fff;
+      border: 2.5px solid var(--border);
+      border-radius: 17px;
+      padding: 14px 16px;
+      font-weight: 800;
+      font-size: 1rem;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--border);
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .text-opt:hover { border-color: #b4a7ff; transform: translateX(4px); }
+    .text-opt.selected { border-color: var(--sky); background: var(--sky-light); color: var(--sky-dark); box-shadow: 0 4px 0 #8bd8fc; }
+    .text-opt.correct { border-color: var(--mint); background: var(--mint-light); color: var(--mint-dark); }
+    .text-opt.wrong { border-color: var(--rose); background: var(--rose-light); color: var(--rose-dark); animation: shakeNo 0.42s ease; }
+
+    /* Audio prompt box */
+    .audio-prompt-card {
+      background: linear-gradient(135deg, var(--sky-light), var(--primary-light));
+      border: 2px solid #c3dfff;
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .audio-btn-big {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      border: none;
+      background: linear-gradient(180deg, #3ac0ff, var(--sky));
+      color: #fff;
+      font-size: 1.7rem;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--sky-dark);
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .audio-btn-big:hover { transform: scale(1.07); }
+    .audio-btn-big:active { transform: translateY(3px); }
+
+    /* Word chips builder */
+    .sentence-zone {
+      min-height: 78px;
+      border-top: 2px solid var(--border);
+      border-bottom: 2px solid var(--border);
+      padding: 12px 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .chip-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      justify-content: center;
+      padding: 6px 0;
+    }
+
+    .word-chip {
+      background: #fff;
+      border: 2px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 9px 14px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--border);
+      transition: all 0.14s ease;
+    }
+
+    .word-chip:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      transform: translateY(-2px);
+    }
+
+    .word-chip.used {
+      background: #ebe7f7;
+      border-color: #ebe7f7;
+      color: transparent;
+      box-shadow: none;
+      pointer-events: none;
+    }
+
+    /* Speaking card */
+    .speak-box {
+      background: #faf9ff;
+      border: 2px dashed #b9acff;
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mic-btn {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(180deg, #ff7e5f, var(--coral));
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+      box-shadow: 0 6px 0 var(--coral-dark);
+      transition: transform 0.15s ease;
+    }
+
+    .mic-btn.listening {
+      animation: pulseRing 1.1s infinite;
+      background: linear-gradient(180deg, #ff5f8d, var(--rose));
+      box-shadow: 0 6px 0 var(--rose-dark);
+    }
+
+    .wave-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 24px;
+    }
+
+    .wave-bars span {
+      display: block;
+      width: 4px;
+      height: 8px;
+      background: var(--coral);
+      border-radius: 99px;
+      animation: waveBar 0.7s ease-in-out infinite;
+    }
+
+    .wave-bars span:nth-child(2) { animation-delay: 0.12s; }
+    .wave-bars span:nth-child(3) { animation-delay: 0.24s; }
+    .wave-bars span:nth-child(4) { animation-delay: 0.36s; }
+    .wave-bars span:nth-child(5) { animation-delay: 0.48s; }
+
+    /* Feedback Footer Banner (Matches Screenshot #4) */
+    .lesson-footer {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      padding: 16px 20px calc(18px + var(--safe-bottom));
+      background: #fff;
+      border-top: 2px solid var(--border);
+      z-index: 45;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    @media (min-width: 900px) {
+      .lesson-footer {
+        max-width: 676px;
+        bottom: 20px;
+        border-radius: 0 0 28px 28px;
+      }
+    }
+
+    .lesson-footer.correct {
+      background: var(--mint-light);
+      border-top-color: #9beed7;
+      animation: slideUp 0.24s ease;
+    }
+
+    .lesson-footer.wrong {
+      background: var(--rose-light);
+      border-top-color: #ffb0c7;
+      animation: slideUp 0.24s ease;
+    }
+
+    .feedback-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .feedback-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .lesson-footer.correct .feedback-icon { background: var(--mint); }
+    .lesson-footer.wrong .feedback-icon { background: var(--rose); }
+    .lesson-footer.correct .feedback-title { color: var(--mint-dark); font-weight: 900; font-size: 1.12rem; }
+    .lesson-footer.wrong .feedback-title { color: var(--rose-dark); font-weight: 900; font-size: 1.12rem; }
+    .feedback-detail { font-size: 0.88rem; color: var(--text); font-weight: 700; }
+
+    /* =====================================================================
+       LESSON COMPLETE SCREEN (Matches Screenshot #5)
+       ===================================================================== */
+    .complete-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      padding: 18px 8px;
+    }
+
+    .streak-ring-wrap {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      display: grid;
+      place-items: center;
+    }
+
+    .streak-ring-text {
+      position: absolute;
+      text-align: center;
+    }
+
+    .streak-ring-num {
+      font-size: 2.9rem;
+      font-weight: 900;
+      color: var(--coral);
+      line-height: 1;
+    }
+
+    .streak-ring-label {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-soft);
+    }
+
+    .days-row {
+      display: flex;
+      gap: 9px;
+      justify-content: center;
+      margin: 4px 0;
+    }
+
+    .day-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2.5px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: #fff;
+    }
+
+    .day-dot.active {
+      background: var(--coral);
+      border-color: var(--coral-dark);
+      color: #fff;
+      box-shadow: 0 3px 0 var(--coral-dark);
+      transform: scale(1.08);
+    }
+
+    .reward-row {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .reward-box {
+      flex: 1;
+      border-radius: 18px;
+      padding: 12px 8px;
+      font-weight: 900;
+      border: 2px solid;
+    }
+
+    .reward-box.xp { background: var(--amber-light); border-color: var(--amber); color: #9c6500; }
+    .reward-box.acc { background: var(--mint-light); border-color: var(--mint); color: var(--mint-dark); }
+    .reward-box .big { font-size: 1.35rem; display: block; }
+    .reward-box .sm { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    /* =====================================================================
+       FLASHCARDS (SRS), PRACTICE HUB, COMMUNITY, PROFILE
+       ===================================================================== */
+    .card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sub-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .sub-tabs::-webkit-scrollbar { display: none; }
+
+    .sub-tab {
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text-soft);
+      padding: 8px 13px;
+      border-radius: 14px;
+      font-weight: 900;
+      font-size: 0.82rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .sub-tab.active {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #fff;
+      box-shadow: 0 3px 0 var(--primary-dark);
+    }
+
+    /* 3D Flashcard */
+    .flashcard-stage {
+      perspective: 1100px;
+      height: 270px;
+      cursor: pointer;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.58s cubic-bezier(0.34, 1.4, 0.64, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flashcard-stage.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 26px;
+      border: 2.5px solid var(--border-strong);
+      background: linear-gradient(160deg, #ffffff 0%, #f5f2ff 100%);
+      box-shadow: 0 8px 0 var(--border), var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, #edfff9 0%, #fff 100%);
+      border-color: #7ee3c7;
+    }
+
+    .srs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    /* AI Chat Roleplay */
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 310px;
+      overflow-y: auto;
+      padding: 12px;
+      background: var(--bg-muted);
+      border-radius: 18px;
+      border: 2px solid var(--border);
+    }
+
+    .chat-msg {
+      max-width: 86%;
+      padding: 11px 14px;
+      border-radius: 18px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.4;
+      position: relative;
+      animation: popIn 0.25s ease;
+    }
+
+    .chat-msg.ai {
+      align-self: flex-start;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-bottom-left-radius: 6px;
+    }
+
+    .chat-msg.user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #fff;
+      border-bottom-right-radius: 6px;
+    }
+
+    .chat-trans {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      font-weight: 600;
+      margin-top: 4px;
+      border-top: 1px dashed var(--border);
+      padding-top: 4px;
+    }
+
+    .chat-msg.user .chat-trans { color: rgba(255,255,255,0.85); border-top-color: rgba(255,255,255,0.3); }
+
+    .chat-tip {
+      font-size: 0.76rem;
+      background: var(--amber-light);
+      color: #7c5200;
+      padding: 5px 9px;
+      border-radius: 10px;
+      margin-top: 6px;
+      display: block;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .text-input, .text-area {
+      width: 100%;
+      border: 2px solid var(--border-strong);
+      border-radius: 15px;
+      padding: 11px 14px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .text-input:focus, .text-area:focus { border-color: var(--primary); }
+
+    /* Grammar Cards */
+    .grammar-item {
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+      margin-bottom: 10px;
+    }
+
+    .grammar-head {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 15px;
+      border: none;
+      background: #faf9ff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .grammar-body {
+      padding: 12px 15px 15px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text-soft);
+      border-top: 1.5px solid var(--border);
+    }
+
+    .example-box {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-top: 8px;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Community Feed */
+    .post-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .post-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .avatar-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .correction-box {
+      background: var(--mint-light);
+      border: 1.5px solid #96ecd4;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #0b5d49;
+    }
+
+    /* Leaderboard */
+    .lb-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 15px;
+      border: 2px solid transparent;
+    }
+
+    .lb-row.me {
+      background: var(--primary-light);
+      border-color: #c2b7ff;
+    }
+
+    .lb-rank {
+      width: 28px;
+      font-weight: 900;
+      text-align: center;
+      color: var(--text-soft);
+    }
+
+    /* Bar chart */
+    .mini-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      height: 110px;
+      padding: 10px 6px 0;
+    }
+
+    .mini-bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .mini-bar-fill {
+      width: 100%;
+      max-width: 30px;
+      border-radius: 99px 99px 8px 8px;
+      background: linear-gradient(180deg, var(--primary), #9b8bff);
+      min-height: 8px;
+      transition: height 0.5s ease;
+    }
+
+    .mini-bar-lbl { font-size: 0.72rem; font-weight: 800; color: var(--text-soft); }
+
+    /* Certificate Canvas Modal & General Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 18, 54, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 90;
+    }
+
+    .modal-backdrop.open { display: flex; animation: popIn 0.2s ease; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: #fff;
+      border-radius: 26px;
+      border: 2px solid var(--border);
+      padding: 22px;
+      box-shadow: var(--shadow-float);
+      position: relative;
+    }
+
+    .cert-preview {
+      border: 4px double var(--primary);
+      border-radius: 20px;
+      background: linear-gradient(145deg, #fffdf5 0%, #f5f2ff 100%);
+      padding: 22px 16px;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #231c42;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 100;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 16px;
+      border-radius: 3px;
+      top: -20px;
+      animation: confettiFall 2.4s linear forwards;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .tag-violet { background: var(--primary-light); color: var(--primary-dark); }
+    .tag-mint { background: var(--mint-light); color: var(--mint-dark); }
+    .tag-coral { background: var(--coral-light); color: var(--coral-dark); }
+    .tag-sky { background: var(--sky-light); color: var(--sky-dark); }
+
+    .divider {
+      height: 2px;
+      background: var(--border);
+      margin: 12px 0;
+      border-radius: 2px;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1.5px solid #f2effa;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .switch-row:last-child { border-bottom: none; }
+
+    .toggle-btn {
+      width: 48px;
+      height: 28px;
+      border-radius: 99px;
+      border: none;
+      background: #dad5ea;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .toggle-btn.on { background: var(--mint); }
+    .toggle-btn::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.2s ease;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+    }
+
+    .toggle-btn.on::after { transform: translateX(20px); }
+
+    .small-muted {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="confetti-layer" id="confettiLayer"></div>
+  <div class="toast" id="toast"></div>
+
+  <div class="app-shell">
+    <!-- DESKTOP SIDEBAR (visible >= 900px when inside main app) -->
+    <aside class="desktop-sidebar hidden-sidebar" id="desktopSidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-dot">
+          <svg width="24" height="24" viewBox="0 0 120 120" aria-hidden="true">
+            <ellipse cx="60" cy="64" rx="42" ry="40" fill="#FFD166"/>
+            <circle cx="44" cy="52" r="11" fill="#fff"/><circle cx="76" cy="52" r="11" fill="#fff"/>
+            <circle cx="46" cy="52" r="5" fill="#221c42"/><circle cx="78" cy="52" r="5" fill="#221c42"/>
+            <polygon points="52,65 68,65 60,78" fill="#FF6B4A"/>
+          </svg>
+        </div>
+        <span>LumaLingo</span>
+      </div>
+      <button class="side-nav-btn active" data-nav="learn"><span class="ico">🗺️</span><span>Belajar</span></button>
+      <button class="side-nav-btn" data-nav="cards"><span class="ico">🗂️</span><span>Flashcard SRS</span></button>
+      <button class="side-nav-btn" data-nav="practice"><span class="ico">🤖</span><span>AI &amp; Tata Bahasa</span></button>
+      <button class="side-nav-btn" data-nav="community"><span class="ico">💬</span><span>Komunitas</span></button>
+      <button class="side-nav-btn" data-nav="profile"><span class="ico">👤</span><span>Profil &amp; Sync</span></button>
+      <div class="divider"></div>
+      <button class="side-nav-btn" id="sideLangBtn"><span class="ico">🌐</span><span>Ganti Bahasa</span></button>
+      <button class="side-nav-btn" id="sideOnboardBtn"><span class="ico">✨</span><span>Info Awal</span></button>
+    </aside>
+
+    <!-- MAIN MOBILE-FIRST STAGE -->
+    <main class="device-stage" id="deviceStage">
+
+      <!-- ================================================================
+           SCREEN 1: WELCOME (Matches Screenshot #1)
+           ================================================================ -->
+      <section class="screen active" id="screen-welcome">
+        <div class="onboard-pad">
+          <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button class="icon-btn" id="welcomeSoundBtn" title="Efek suara">🔊</button>
+          </div>
+          <div class="welcome-hero">
+            <div class="mascot-wrap anim-float" id="welcomeMascot"></div>
+            <h1 class="brand-title">LumaLingo</h1>
+            <p class="welcome-sub">Belajar berbagai bahasa dengan seru, singkat, dan interaktif. Gratis selamanya!</p>
+            <div class="feature-pills">
+              <span class="feature-pill">🎧 Audio Native</span>
+              <span class="feature-pill">🤖 AI Roleplay</span>
+              <span class="feature-pill">🗂️ SRS Flashcard</span>
+              <span class="feature-pill">🔥 Streak &amp; XP</span>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:11px;">
+            <button class="btn btn-primary btn-block btn-lg" id="btnGetStarted">Mulai Belajar</button>
+            <button class="btn btn-outline btn-block" id="btnHaveAccount">Saya Sudah Punya Akun</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SCREEN 2: LANGUAGE PICKER (Matches Screenshot #2)
+           ================================================================ -->
+      <section class="screen" id="screen-lang">
+        <div class="onboard-pad">
+          <div class="top-progress-row">
+            <button class="icon-btn" data-go-back="welcome">←</button>
+            <div class="progress-track"><div class="progress-fill violet" style="width:38%"></div></div>
+          </div>
+          <h2 style="margin:0 0 6px; font-size:1.5rem; font-weight:900;">Saya ingin belajar...</h2>
+          <p class="small-muted" style="margin:0 0 14px;">Pilih bahasa utama dulu. Kamu bisa ganti kapan saja!</p>
+          <div class="lang-list" id="langPickerList"></div>
+          <button class="btn btn-primary btn-block btn-lg" id="btnConfirmLang">Lanjutkan</button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SCREEN 3: DAILY GOAL (Matches Screenshot #3)
+           ================================================================ -->
+      <section class="screen" id="screen-goal">
+        <div class="onboard-pad">
+          <div class="top-progress-row">
+            <button class="icon-btn" data-go-back="lang">←</button>
+            <div class="progress-track"><div class="progress-fill violet" style="width:76%"></div></div>
+          </div>
+          <h2 style="margin:0 0 6px; font-size:1.5rem; font-weight:900;">Pilih target harian</h2>
+          <p class="small-muted" style="margin:0 0 16px;">Latihan rutin beberapa menit setiap hari jauh lebih efektif.</p>
+
+          <div class="goal-card" id="goalCardList">
+            <div class="goal-option" data-goal="5">
+              <span class="label">🌱 Santai</span>
+              <span class="time">5 menit / hari (10 XP)</span>
+            </div>
+            <div class="goal-option selected" data-goal="10">
+              <span class="label">🚀 Reguler</span>
+              <span class="time">10 menit / hari (20 XP)</span>
+            </div>
+            <div class="goal-option" data-goal="15">
+              <span class="label">🔥 Serius</span>
+              <span class="time">15 menit / hari (30 XP)</span>
+            </div>
+            <div class="goal-option" data-goal="20">
+              <span class="label">⚡ Luar Biasa</span>
+              <span class="time">20 menit / hari (50 XP)</span>
+            </div>
+          </div>
+
+          <div class="mascot-bubble-row">
+            <div class="mascot-wrap anim-wiggle" id="goalMascot"></div>
+            <div class="speech-bubble">Kamu selalu bisa mengubah target ini nanti di profil!</div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-primary btn-block btn-lg" id="btnConfirmGoal">Mulai Pelajaran Pertama</button>
+            <button class="btn btn-ghost btn-block" id="btnSkipToApp">Langsung ke Beranda</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SCREEN 4: ACTIVE BITE-SIZED LESSON (Matches Screenshot #4)
+           ================================================================ -->
+      <section class="screen" id="screen-lesson">
+        <div style="padding:14px 18px 0;">
+          <div class="top-progress-row" style="margin-bottom:4px;">
+            <button class="icon-btn" id="btnExitLesson" title="Keluar pelajaran">✕</button>
+            <div class="progress-track"><div class="progress-fill" id="lessonProgressFill" style="width:10%"></div></div>
+            <div class="stat-pill hearts" id="lessonHeartsPill">❤️ 5</div>
+          </div>
+        </div>
+        <div class="lesson-screen-body" id="lessonBody"></div>
+        <div class="lesson-footer" id="lessonFooter">
+          <div id="lessonFeedbackContent"></div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <button class="btn btn-outline btn-sm hidden" id="btnSkipQuestion">Lewati</button>
+            <button class="btn btn-mint btn-block" id="btnLessonAction" disabled>Periksa</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SCREEN 5: LESSON COMPLETE (Matches Screenshot #5)
+           ================================================================ -->
+      <section class="screen" id="screen-complete">
+        <div class="onboard-pad">
+          <div class="complete-center">
+            <div class="mascot-wrap anim-jump" id="completeMascot" style="margin-bottom:-6px;"></div>
+
+            <div class="streak-ring-wrap">
+              <svg width="170" height="170" viewBox="0 0 170 170">
+                <circle cx="85" cy="85" r="70" fill="none" stroke="#ece8fa" stroke-width="13"/>
+                <circle id="streakRingCircle" cx="85" cy="85" r="70" fill="none" stroke="url(#coralGrad)"
+                        stroke-width="13" stroke-linecap="round"
+                        stroke-dasharray="439.8" stroke-dashoffset="160"
+                        transform="rotate(-90 85 85)"
+                        style="transition: stroke-dashoffset 1s cubic-bezier(0.34,1.56,0.64,1);"/>
+                <defs>
+                  <linearGradient id="coralGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ff6b4a"/>
+                    <stop offset="100%" stop-color="#ffb829"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="streak-ring-text">
+                <div class="streak-ring-num" id="completeStreakNum">1</div>
+                <div class="streak-ring-label">hari</div>
+              </div>
+            </div>
+
+            <div class="days-row" id="completeDaysRow"></div>
+
+            <h2 style="margin:4px 0 0; font-size:1.55rem; font-weight:900;" id="completeTitle">Pelajaran Selesai! +15 XP</h2>
+            <p class="small-muted" id="completeSub" style="margin:0; font-size:0.94rem;">Luar biasa! Kamu selangkah lebih dekat ke target harian.</p>
+
+            <div class="reward-row">
+              <div class="reward-box xp"><span class="sm">Total XP</span><span class="big" id="completeXpGain">+15</span></div>
+              <div class="reward-box acc"><span class="sm">Akurasi</span><span class="big" id="completeAcc">100%</span></div>
+            </div>
+          </div>
+          <button class="btn btn-sky btn-block btn-lg" id="btnCompleteContinue">Lanjutkan</button>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SCREEN 6: CREATE PROFILE / OAUTH (Matches Screenshot #6)
+           ================================================================ -->
+      <section class="screen" id="screen-create-profile">
+        <div class="onboard-pad">
+          <div class="welcome-hero">
+            <div class="mascot-wrap anim-float" id="profilePromptMascot"></div>
+            <h2 style="margin:6px 0 0; font-size:1.6rem; font-weight:900;">Saatnya buat profil!</h2>
+            <p class="welcome-sub">Simpan progres XP, streak harian, dan kosakata kamu secara permanen serta sinkron antar perangkat.</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <button class="btn btn-google btn-block" id="btnPromptGoogle">
+              <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.2v3.9h5.4c-.2 1.3-1.6 3.9-5.4 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.4 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.8 9.1-9.2 0-.6-.1-1.1-.2-1.6H12z"/></svg>
+              Lanjutkan dengan Google
+            </button>
+            <button class="btn btn-apple btn-block" id="btnPromptApple">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.7-2.8-.7-1.4 0-2.7.8-3.5 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.5 0-.1-2.5-1-2.5-3.4zM14.4 6.2c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.6-1.2z"/></svg>
+              Lanjutkan dengan Apple
+            </button>
+            <button class="btn btn-sky btn-block" id="btnPromptCreateManual">Buat Profil Manual</button>
+            <button class="btn btn-ghost btn-block" id="btnPromptLater" style="color:var(--sky-dark); font-weight:900;">Nanti Saja</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           MAIN AUTHENTICATED/APP SHELL
+           ================================================================ -->
+      <section class="screen" id="screen-app">
+        <header class="app-topbar">
+          <button class="lang-chip" id="topLangBtn"><span id="topLangFlag">🇺🇸</span><span id="topLangCode">EN</span><span>▾</span></button>
+          <div class="stat-cluster">
+            <button class="stat-pill streak" id="topStreakBtn" title="Streak harian">🔥 <span id="topStreakVal">0</span></button>
+            <button class="stat-pill xp" id="topXpBtn" title="Total XP">⚡ <span id="topXpVal">0</span></button>
+            <button class="stat-pill hearts" id="topHeartsBtn" title="Nyawa / Hati">❤️ <span id="topHeartsVal">5</span></button>
+          </div>
+        </header>
+
+        <!-- TAB: BELAJAR (PATH) -->
+        <div class="view-scroll" id="tab-learn"></div>
+
+        <!-- TAB: FLASHCARD SRS -->
+        <div class="view-scroll hidden" id="tab-cards"></div>
+
+        <!-- TAB: AI & TATA BAHASA & TES LEVEL & LEADERBOARD -->
+        <div class="view-scroll hidden" id="tab-practice"></div>
+
+        <!-- TAB: KOMUNITAS -->
+        <div class="view-scroll hidden" id="tab-community"></div>
+
+        <!-- TAB: PROFIL & SYNC -->
+        <div class="view-scroll hidden" id="tab-profile"></div>
+
+        <nav class="bottom-nav" id="bottomNav">
+          <button class="bnav-btn active" data-nav="learn"><span class="ico">🗺️</span><span>Belajar</span></button>
+          <button class="bnav-btn" data-nav="cards"><span class="ico">🗂️</span><span>Kartu</span></button>
+          <button class="bnav-btn" data-nav="practice"><span class="ico">🤖</span><span>Latih</span></button>
+          <button class="bnav-btn" data-nav="community"><span class="ico">💬</span><span>Komunitas</span></button>
+          <button class="bnav-btn" data-nav="profile"><span class="ico">👤</span><span>Profil</span></button>
+        </nav>
+      </section>
+    </main>
+  </div>
+
+  <!-- GENERAL MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card" id="modalContent"></div>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* =====================================================================
+       1. CUSTOM ANIMATED SVG ARTWORKS (Mascot "Luma" + 16 Lesson Illustrations)
+       ===================================================================== */
+    function mascotSVG(mood = 'happy', size = 132) {
+      const headband = mood === 'sport'
+        ? `<path d="M22 36 Q60 22 98 36 L98 44 Q60 30 22 44 Z" fill="#FF6B4A"/>
+           <circle cx="96" cy="39" r="5" fill="#FFD166"/>`
+        : '';
+      const phoneProp = mood === 'excited'
+        ? `<g transform="translate(82, -2) rotate(12)">
+             <rect x="0" y="0" width="28" height="44" rx="6" fill="#231C42"/>
+             <rect x="3" y="4" width="22" height="36" rx="4" fill="#F4F2FF"/>
+             <circle cx="11" cy="18" r="4" fill="#6C5CE7"/>
+             <circle cx="18" cy="18" r="4" fill="#FF6B4A"/>
+             <circle cx="14" cy="25" r="4" fill="#00C99A"/>
+           </g>`
+        : '';
+      const cheeks = `<ellipse cx="33" cy="60" rx="7" ry="4.5" fill="#FF6B4A" opacity="0.45"/>
+                      <ellipse cx="87" cy="60" rx="7" ry="4.5" fill="#FF6B4A" opacity="0.45"/>`;
+      const sparkle = mood === 'celebrate' || mood === 'excited'
+        ? `<text x="6" y="24" font-size="16">✨</text><text x="98" y="96" font-size="14">⭐</text>`
+        : '';
+      const eyes = mood === 'celebrate'
+        ? `<path d="M36 50 Q44 41 52 50" fill="none" stroke="#221C42" stroke-width="5" stroke-linecap="round"/>
+           <path d="M68 50 Q76 41 84 50" fill="none" stroke="#221C42" stroke-width="5" stroke-linecap="round"/>`
+        : `<g class="eye-group">
+             <circle cx="44" cy="50" r="13" fill="#fff"/>
+             <circle cx="76" cy="50" r="13" fill="#fff"/>
+             <circle cx="46" cy="51" r="7" fill="#221C42"/>
+             <circle cx="78" cy="51" r="7" fill="#221C42"/>
+             <circle cx="49" cy="48" r="2.6" fill="#fff"/>
+             <circle cx="81" cy="48" r="2.6" fill="#fff"/>
+           </g>`;
+      return `
+        <svg class="mascot-svg" width="${size}" height="${size}" viewBox="-6 -8 134 134" aria-label="Maskot Luma">
+          ${sparkle}
+          <!-- Feet -->
+          <ellipse cx="44" cy="106" rx="12" ry="7" fill="#FF6B4A"/>
+          <ellipse cx="76" cy="106" rx="12" ry="7" fill="#FF6B4A"/>
+          <!-- Wings -->
+          <ellipse class="wing-l" cx="18" cy="70" rx="12" ry="22" transform="rotate(18 18 70)" fill="#5241D4"/>
+          <ellipse class="wing-r" cx="102" cy="70" rx="12" ry="22" transform="rotate(-18 102 70)" fill="#5241D4"/>
+          <!-- Body -->
+          <ellipse cx="60" cy="64" rx="44" ry="42" fill="url(#lumaBodyGrad)"/>
+          <!-- Ear tufts -->
+          <polygon points="24,34 16,12 42,24" fill="#6C5CE7"/>
+          <polygon points="96,34 104,12 78,24" fill="#6C5CE7"/>
+          <!-- Belly -->
+          <ellipse cx="60" cy="81" rx="28" ry="22" fill="#EDE9FE"/>
+          <path d="M46 78 Q52 84 58 78 M62 78 Q68 84 74 78" fill="none" stroke="#C6BCFF" stroke-width="3" stroke-linecap="round"/>
+          <!-- Eyes / Cheeks / Beak -->
+          ${cheeks}
+          ${eyes}
+          <polygon points="52,62 68,62 60,74" fill="#FFB829" stroke="#D99100" stroke-width="2" stroke-linejoin="round"/>
+          ${headband}
+          ${phoneProp}
+          <defs>
+            <linearGradient id="lumaBodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8B7BFF"/>
+              <stop offset="100%" stop-color="#5B48DA"/>
+            </linearGradient>
+          </defs>
+        </svg>`;
+    }
+
+    function illusSVG(key, size = 76) {
+      const arts = {
+        boy: `<circle cx="50" cy="54" r="24" fill="#FFCEB1"/>
+              <path d="M26 48 Q50 22 74 48" fill="#FF6B4A"/>
+              <path d="M26 48 L74 48 L74 42 Q50 20 26 42 Z" fill="#FF6B4A"/>
+              <rect x="44" y="42" width="38" height="8" rx="4" fill="#DD4A29"/>
+              <circle cx="42" cy="57" r="3.5" fill="#221C42"/><circle cx="58" cy="57" r="3.5" fill="#221C42"/>
+              <path d="M42 68 Q50 75 58 68" fill="none" stroke="#D4503B" stroke-width="3.5" stroke-linecap="round"/>
+              <circle cx="33" cy="63" r="4" fill="#FF928B" opacity=".6"/><circle cx="67" cy="63" r="4" fill="#FF928B" opacity=".6"/>`,
+        girl: `<circle cx="24" cy="40" r="11" fill="#5A3921"/><circle cx="76" cy="40" r="11" fill="#5A3921"/>
+               <circle cx="50" cy="54" r="24" fill="#FFCEB1"/>
+               <path d="M26 52 Q30 25 50 25 Q70 25 74 52 Q60 39 50 43 Q40 39 26 52Z" fill="#5A3921"/>
+               <polygon points="34,28 45,33 34,38" fill="#FF477E"/><polygon points="56,28 45,33 56,38" fill="#FF477E"/>
+               <circle cx="42" cy="57" r="3.5" fill="#221C42"/><circle cx="58" cy="57" r="3.5" fill="#221C42"/>
+               <path d="M42 67 Q50 74 58 67" fill="none" stroke="#D4503B" stroke-width="3.5" stroke-linecap="round"/>`,
+        man: `<path d="M28 46 Q50 18 72 46 Z" fill="#6F4E37"/>
+              <rect x="28" y="34" width="44" height="44" rx="18" fill="#F2B89B"/>
+              <rect x="31" y="45" width="16" height="12" rx="4" fill="#fff" stroke="#221C42" stroke-width="3.2"/>
+              <rect x="53" y="45" width="16" height="12" rx="4" fill="#fff" stroke="#221C42" stroke-width="3.2"/>
+              <line x1="47" y1="51" x2="53" y2="51" stroke="#221C42" stroke-width="3"/>
+              <circle cx="39" cy="51" r="2.6" fill="#221C42"/><circle cx="61" cy="51" r="2.6" fill="#221C42"/>
+              <path d="M36 67 Q50 58 64 67 Q50 70 36 67Z" fill="#5A3921"/>`,
+        orange: `<circle cx="58" cy="54" r="26" fill="#FF9800"/>
+                 <ellipse cx="58" cy="27" rx="10" ry="5" transform="rotate(-22 58 27)" fill="#00C99A"/>
+                 <circle cx="50" cy="46" r="2" fill="#E65100"/><circle cx="66" cy="49" r="2" fill="#E65100"/><circle cx="60" cy="60" r="2" fill="#E65100"/>
+                 <path d="M16 62 A24 24 0 0 0 58 62 Z" fill="#FFB829" stroke="#FF8000" stroke-width="4"/>
+                 <line x1="37" y1="62" x2="37" y2="82" stroke="#fff" stroke-width="2.5"/>
+                 <line x1="37" y1="62" x2="23" y2="75" stroke="#fff" stroke-width="2.5"/>
+                 <line x1="37" y1="62" x2="51" y2="75" stroke="#fff" stroke-width="2.5"/>`,
+        cat: `<polygon points="24,46 30,20 48,36" fill="#A378FF"/>
+              <polygon points="76,46 70,20 52,36" fill="#A378FF"/>
+              <polygon points="30,42 33,28 43,36" fill="#FF8FB1"/>
+              <polygon points="70,42 67,28 57,36" fill="#FF8FB1"/>
+              <ellipse cx="50" cy="58" rx="30" ry="26" fill="#A378FF"/>
+              <circle cx="38" cy="54" r="4" fill="#221C42"/><circle cx="62" cy="54" r="4" fill="#221C42"/>
+              <polygon points="46,61 54,61 50,67" fill="#FF8FB1"/>
+              <path d="M16 58 L30 60 M16 66 L30 64 M84 58 L70 60 M84 66 L70 64" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>`,
+        apple: `<path d="M50 32 C34 18 16 32 22 58 C26 76 40 84 50 78 C60 84 74 76 78 58 C84 32 66 18 50 32 Z" fill="#FF477E"/>
+                <ellipse cx="36" cy="48" rx="5" ry="11" transform="rotate(-14 36 48)" fill="#fff" opacity="0.35"/>
+                <path d="M50 32 Q54 16 60 16" fill="none" stroke="#6F4E37" stroke-width="4.5" stroke-linecap="round"/>
+                <ellipse cx="62" cy="24" rx="10" ry="5" transform="rotate(-24 62 24)" fill="#00C99A"/>`,
+        coffee: `<rect x="26" y="42" width="42" height="36" rx="10" fill="#6C5CE7"/>
+                 <path d="M68 48 C82 48 82 68 68 68" fill="none" stroke="#6C5CE7" stroke-width="6" stroke-linecap="round"/>
+                 <ellipse cx="47" cy="44" rx="19" ry="5" fill="#4A2C2A"/>
+                 <path d="M36 32 Q32 22 38 14 M49 32 Q45 22 51 14 M60 32 Q56 22 62 14" fill="none" stroke="#9B8BFF" stroke-width="3.5" stroke-linecap="round"/>
+                 <rect x="20" y="78" width="54" height="7" rx="4" fill="#CFC5F5"/>`,
+        water: `<polygon points="30,24 70,24 64,82 36,82" fill="#E5F6FF" stroke="#1CB0F6" stroke-width="4" stroke-linejoin="round"/>
+                <polygon points="33,44 67,44 63,79 37,79" fill="#3AC0FF"/>
+                <ellipse cx="50" cy="44" rx="17" ry="4" fill="#81D8FF"/>
+                <circle cx="44" cy="60" r="3" fill="#fff" opacity="0.7"/><circle cx="56" cy="68" r="2.2" fill="#fff" opacity="0.7"/>`,
+        book: `<rect x="20" y="24" width="30" height="54" rx="5" fill="#6C5CE7"/>
+               <rect x="50" y="24" width="30" height="54" rx="5" fill="#8B7BFF"/>
+               <rect x="24" y="28" width="23" height="44" rx="3" fill="#fff"/>
+               <rect x="53" y="28" width="23" height="44" rx="3" fill="#F4F2FF"/>
+               <line x1="29" y1="38" x2="42" y2="38" stroke="#CFC5F5" stroke-width="3" stroke-linecap="round"/>
+               <line x1="29" y1="48" x2="42" y2="48" stroke="#CFC5F5" stroke-width="3" stroke-linecap="round"/>
+               <line x1="58" y1="38" x2="71" y2="38" stroke="#CFC5F5" stroke-width="3" stroke-linecap="round"/>
+               <line x1="58" y1="48" x2="71" y2="48" stroke="#CFC5F5" stroke-width="3" stroke-linecap="round"/>`,
+        house: `<polygon points="18,48 50,18 82,48" fill="#FF6B4A"/>
+                <rect x="26" y="46" width="48" height="36" rx="4" fill="#FFF2E0" stroke="#E5CEAF" stroke-width="3"/>
+                <rect x="42" y="58" width="16" height="24" rx="3" fill="#6C5CE7"/>
+                <circle cx="54" cy="70" r="2" fill="#FFD166"/>
+                <rect x="30" y="52" width="9" height="9" rx="2" fill="#1CB0F6"/>
+                <rect x="61" y="52" width="9" height="9" rx="2" fill="#1CB0F6"/>`,
+        bread: `<ellipse cx="50" cy="54" rx="34" ry="22" fill="#FFB829" stroke="#D99100" stroke-width="3.5"/>
+                <path d="M32 39 L40 60 M47 36 L55 58 M62 39 L70 60" stroke="#FFF2C2" stroke-width="5" stroke-linecap="round"/>`,
+        dog: `<ellipse cx="26" cy="48" rx="9" ry="18" transform="rotate(20 26 48)" fill="#8B5A2B"/>
+              <ellipse cx="74" cy="48" rx="9" ry="18" transform="rotate(-20 74 48)" fill="#8B5A2B"/>
+              <circle cx="50" cy="54" r="26" fill="#D49A6A"/>
+              <circle cx="40" cy="49" r="3.8" fill="#221C42"/><circle cx="60" cy="49" r="3.8" fill="#221C42"/>
+              <ellipse cx="50" cy="60" rx="8" ry="6" fill="#FFE6CC"/>
+              <ellipse cx="50" cy="58" rx="4.5" ry="3.2" fill="#221C42"/>
+              <path d="M47 64 Q50 74 53 64" fill="#FF477E"/>`,
+        sun: `<circle cx="50" cy="50" r="22" fill="#FFB829"/>
+              <g stroke="#FFB829" stroke-width="5" stroke-linecap="round">
+                <line x1="50" y1="12" x2="50" y2="21"/><line x1="50" y1="79" x2="50" y2="88"/>
+                <line x1="12" y1="50" x2="21" y2="50"/><line x1="79" y1="50" x2="88" y2="50"/>
+                <line x1="23" y1="23" x2="29" y2="29"/><line x1="71" y1="71" x2="77" y2="77"/>
+                <line x1="77" y1="23" x2="71" y2="29"/><line x1="29" y1="71" x2="23" y2="77"/>
+              </g>
+              <circle cx="43" cy="48" r="2.8" fill="#7C4D00"/><circle cx="57" cy="48" r="2.8" fill="#7C4D00"/>
+              <path d="M43 56 Q50 62 57 56" fill="none" stroke="#7C4D00" stroke-width="3" stroke-linecap="round"/>`,
+        train: `<rect x="24" y="22" width="52" height="52" rx="14" fill="#1CB0F6"/>
+                <rect x="32" y="30" width="36" height="22" rx="6" fill="#E5F6FF"/>
+                <circle cx="36" cy="63" r="4.5" fill="#FFD166"/><circle cx="64" cy="63" r="4.5" fill="#FFD166"/>
+                <line x1="30" y1="76" x2="22" y2="86" stroke="#221C42" stroke-width="4" stroke-linecap="round"/>
+                <line x1="70" y1="76" x2="78" y2="86" stroke="#221C42" stroke-width="4" stroke-linecap="round"/>`,
+        flower: `<circle cx="50" cy="28" r="13" fill="#FF477E"/><circle cx="70" cy="44" r="13" fill="#FF477E"/>
+                 <circle cx="62" cy="67" r="13" fill="#FF477E"/><circle cx="38" cy="67" r="13" fill="#FF477E"/>
+                 <circle cx="30" cy="44" r="13" fill="#FF477E"/>
+                 <circle cx="50" cy="50" r="14" fill="#FFD166"/>`,
+        tea: `<rect x="28" y="44" width="44" height="30" rx="10" fill="#00C99A"/>
+              <ellipse cx="50" cy="44" rx="22" ry="6" fill="#9AF2DA"/>
+              <path d="M40 32 Q36 22 42 14 M58 32 Q54 22 60 14" fill="none" stroke="#00C99A" stroke-width="3.5" stroke-linecap="round"/>
+              <rect x="46" y="54" width="8" height="10" rx="2" fill="#FFF7E0"/>`
+      };
+      return `<svg class="illus-svg" width="${size}" height="${size}" viewBox="0 0 100 96">${arts[key] || arts.star || arts.sun}</svg>`;
+    }
+
+    /* =====================================================================
+       2. RICH MULTILINGUAL CURRICULUM (8 Languages)
+       ===================================================================== */
+    const LANGUAGES = {
+      en: {
+        id: 'en', name: 'Bahasa Inggris', native: 'English', flag: '🇺🇸', bcp: 'en-US', badge: 'Populer',
+        learners: '42K pelajar',
+        vocab: [
+          { word: 'the boy', trans: 'anak laki-laki', phon: '/ðə bɔɪ/', illus: 'boy', ex: 'The boy reads a book.' },
+          { word: 'the girl', trans: 'anak perempuan', phon: '/ðə ɡɜːrl/', illus: 'girl', ex: 'The girl drinks water.' },
+          { word: 'the man', trans: 'pria', phon: '/ðə mæn/', illus: 'man', ex: 'The man likes coffee.' },
+          { word: 'the orange', trans: 'jeruk', phon: '/ði ˈɔːrɪndʒ/', illus: 'orange', ex: 'This orange is sweet.' },
+          { word: 'the cat', trans: 'kucing', phon: '/ðə kæt/', illus: 'cat', ex: 'The cat is sleeping.' },
+          { word: 'the apple', trans: 'apel', phon: '/ði ˈæpəl/', illus: 'apple', ex: 'I eat an apple.' },
+          { word: 'coffee', trans: 'kopi', phon: '/ˈkɒfi/', illus: 'coffee', ex: 'One hot coffee, please.' },
+          { word: 'water', trans: 'air', phon: '/ˈwɔːtər/', illus: 'water', ex: 'I need some water.' },
+          { word: 'a book', trans: 'sebuah buku', phon: '/ə bʊk/', illus: 'book', ex: 'She has a book.' },
+          { word: 'a house', trans: 'sebuah rumah', phon: '/ə haʊs/', illus: 'house', ex: 'We live in a house.' },
+          { word: 'bread', trans: 'roti', phon: '/bred/', illus: 'bread', ex: 'Fresh bread every morning.' },
+          { word: 'the dog', trans: 'anjing', phon: '/ðə dɒɡ/', illus: 'dog', ex: 'The dog runs fast.' },
+        ],
+        sentences: [
+          { prompt: 'I drink warm water', trans: 'Saya minum air hangat', tokens: ['I', 'drink', 'warm', 'water', 'coffee', 'fast'] },
+          { prompt: 'The boy reads a book', trans: 'Anak laki-laki itu membaca buku', tokens: ['The', 'boy', 'reads', 'a', 'book', 'cat', 'eats'] },
+          { prompt: 'Can I have coffee please', trans: 'Boleh saya pesan kopi?', tokens: ['Can', 'I', 'have', 'coffee', 'please', 'house', 'red'] },
+        ],
+        speaking: [
+          { phrase: 'Good morning, how are you?', meaning: 'Selamat pagi, apa kabar?' },
+          { phrase: 'I love learning new languages', meaning: 'Saya suka belajar bahasa baru' },
+        ],
+        grammar: [
+          { title: '1. Penggunaan "a", "an", dan "the"', desc: 'Gunakan "a" sebelum bunyi konsonan, "an" sebelum bunyi vokal (a, i, u, e, o), dan "the" untuk benda yang spesifik atau sudah diketahui.', ex: 'a book (buku umum) · an apple (sebuah apel) · the boy (anak laki-laki itu)' },
+          { title: '2. Simple Present Tense (+ -s/-es)', desc: 'Untuk subjek he/she/it, tambahkan akhiran -s/-es pada kata kerja bentuk pertama.', ex: 'I drink coffee. → She drinks coffee every day.' },
+          { title: '3. Kalimat Sopan di Kafe & Restoran', desc: 'Hindari mengatakan "I want...". Gunakan "Could I have..." atau "I would like..." agar terdengar natural.', ex: 'I would like a cup of coffee, please.' },
+        ],
+        roleplay: {
+          title: 'Di Kafe ☕',
+          partner: 'Emma (Barista)',
+          greeting: 'Hi there! Welcome to Violet Café. What can I get for you today?',
+          greetingTrans: 'Hai! Selamat datang di Violet Café. Mau pesan apa hari ini?',
+          suggestions: ['I would like a coffee, please', 'Do you have iced tea?', 'How much is the bread?'],
+          replies: [
+            { keys: ['coffee', 'latte', 'kopi'], text: 'Great choice! Hot or iced? Would you like anything to eat with that?', trans: 'Pilihan mantap! Panas atau dingin? Mau tambah makanan?', tip: '💡 Tip: Kamu bisa jawab "Iced, please!" atau "Hot with a little milk."' },
+            { keys: ['tea', 'water', 'teh', 'air'], text: 'Yes! We have fresh iced lemon tea and sparkling water. Anything else?', trans: 'Ya! Kami punya es teh lemon segar dan air soda. Ada lagi?', tip: '💡 Tip: "Iced lemon tea" adalah frasa sangat natural.' },
+            { keys: ['much', 'price', 'harga', 'bread', 'roti'], text: 'The fresh bread is $3.50, and a coffee is $4.00. Total would be $7.50!', trans: 'Roti segar $3.50, kopi $4.00. Totalnya $7.50!', tip: '💡 Tip: Untuk membayar, katakan "Can I pay by card?"' },
+          ],
+          fallback: { text: 'Sounds great! I will prepare that right away. Will that be for here or to go?', trans: 'Kedengarannya bagus! Segera saya siapkan. Minum di sini atau bawa pulang?', tip: '💡 Tip: Jawab "For here, please" atau "To go, please."' }
+        },
+        placement: [
+          { q: 'Pilih arti kata "bread":', opts: ['Roti', 'Air', 'Kucing', 'Buku'], a: 0 },
+          { q: 'Lengkapi kalimat: "She ___ to school every day."', opts: ['go', 'goes', 'going', 'gone'], a: 1 },
+          { q: 'Mana ungkapan paling sopan untuk memesan kopi?', opts: ['Give me coffee', 'I want coffee', 'I would like a coffee, please', 'Coffee now'], a: 2 },
+          { q: 'Pilih sinonim terdekat dari "exhausted":', opts: ['Very happy', 'Very tired', 'Very hungry', 'Very loud'], a: 1 },
+        ]
+      },
+      ja: {
+        id: 'ja', name: 'Bahasa Jepang', native: '日本語', flag: '🇯🇵', bcp: 'ja-JP', badge: 'Favorit',
+        learners: '31K pelajar',
+        vocab: [
+          { word: 'おとこのこ', trans: 'anak laki-laki', phon: 'otoko no ko', illus: 'boy', ex: 'おとこのこがいます。' },
+          { word: 'おんなのこ', trans: 'anak perempuan', phon: 'onna no ko', illus: 'girl', ex: 'おんなのこです。' },
+          { word: 'おとこのひと', trans: 'pria', phon: 'otoko no hito', illus: 'man', ex: 'あの おとこのひと。' },
+          { word: 'みかん', trans: 'jeruk', phon: 'mikan', illus: 'orange', ex: 'みかんは あまいです。' },
+          { word: 'ねこ', trans: 'kucing', phon: 'neko', illus: 'cat', ex: 'かわいい ねこです。' },
+          { word: 'りんご', trans: 'apel', phon: 'ringo', illus: 'apple', ex: 'りんごを たべます。' },
+          { word: 'コーヒー', trans: 'kopi', phon: 'kōhī', illus: 'coffee', ex: 'コーヒーを おねがいします。' },
+          { word: 'みず', trans: 'air', phon: 'mizu', illus: 'water', ex: 'みずを のみます。' },
+          { word: 'ほん', trans: 'buku', phon: 'hon', illus: 'book', ex: 'ほんを よみます。' },
+          { word: 'いえ', trans: 'rumah', phon: 'ie', illus: 'house', ex: 'おおきい いえです。' },
+          { word: 'パン', trans: 'roti', phon: 'pan', illus: 'bread', ex: 'あさ パンを たべます。' },
+          { word: 'いぬ', trans: 'anjing', phon: 'inu', illus: 'dog', ex: 'いぬが すきです。' },
+        ],
+        sentences: [
+          { prompt: 'わたしは みずを のみます', trans: 'Saya minum air', tokens: ['わたしは', 'みずを', 'のみます', 'ねこ', 'たべます'] },
+          { prompt: 'コーヒーを おねがいします', trans: 'Minta kopi, ya', tokens: ['コーヒーを', 'おねがいします', 'パン', 'です'] },
+          { prompt: 'ほんを よみます', trans: 'Membaca buku', tokens: ['ほんを', 'よみます', 'りんごを', 'みず'] },
+        ],
+        speaking: [
+          { phrase: 'おはようございます', meaning: 'Selamat pagi (sopan)' },
+          { phrase: 'ありがとうございます', meaning: 'Terima kasih banyak' },
+        ],
+        grammar: [
+          { title: '1. Pola Kalimat Dasar (S + O + V)', desc: 'Berbeda dari bahasa Indonesia/Inggris, kata kerja (V) di Jepang selalu berada di akhir kalimat.', ex: 'わたしは みずを のみます (Saya [topik] air [objek] minum).' },
+          { title: '2. Partikel は (wa) dan を (o)', desc: 'Partikel は menandai topik kalimat (dibaca "wa"), sedangkan を menandai objek langsung dari kata kerja.', ex: 'ねこは パンを たべます (Kucing makan roti).' },
+          { title: '3. Bentuk Sopan ～です / ～ます', desc: 'Tambahkan です di akhir kata benda/sifat, dan ～ます pada kata kerja untuk bicara sopan sehari-hari.', ex: 'かわいい ねこです (Ini kucing yang lucu).' },
+        ],
+        roleplay: {
+          title: 'Di Stasiun Tokyo 🚄',
+          partner: 'Haruto (Teman Jepang)',
+          greeting: 'こんにちは！どこへ いきますか？',
+          greetingTrans: 'Halo! Kamu mau pergi ke mana?',
+          suggestions: ['しんじゅくへ いきます', 'コーヒーを のみたいです', 'ありがとうございます'],
+          replies: [
+            { keys: ['しんじゅく', 'shinjuku', 'tokyo', 'とうきょう'], text: 'いいですね！この でんしゃは しんじゅくに とまりますよ。', trans: 'Bagus sekali! Kereta ini berhenti di Shinjuku kok.', tip: '💡 Tip: "でんしゃ (densha)" artinya kereta listrik.' },
+            { keys: ['コーヒー', 'coffee', 'のみ', 'kopi'], text: 'えきの なかに おいしい カフェが ありますよ！いっしょに いきましょう。', trans: 'Di dalam stasiun ada kafe enak! Ayo pergi bersama.', tip: '💡 Tip: Gunakan "いっしょに (issho ni)" untuk mengajak bersama.' },
+          ],
+          fallback: { text: 'なるほど！たのしい りょこうに なりますね。きをつけて！', trans: 'Begitu ya! Semoga perjalanannya menyenangkan. Hati-hati!', tip: '💡 Tip: Jawab "ありがとうございます！(Arigatō gozaimasu!)"' }
+        },
+        placement: [
+          { q: 'Apa arti kata "ねこ (neko)"?', opts: ['Anjing', 'Kucing', 'Buku', 'Air'], a: 1 },
+          { q: 'Partikel untuk menandai objek langsung adalah:', opts: ['は (wa)', 'の (no)', 'を (o)', 'か (ka)'], a: 2 },
+          { q: 'Di mana posisi kata kerja dalam kalimat Jepang?', opts: ['Di awal', 'Di tengah', 'Di akhir', 'Acak'], a: 2 },
+          { q: 'Bagaimana mengatakan "Terima kasih" dengan sopan?', opts: ['Sayōnara', 'Sumimasen', 'Arigatō gozaimasu', 'Konbanwa'], a: 2 },
+        ]
+      },
+      fr: {
+        id: 'fr', name: 'Bahasa Prancis', native: 'Français', flag: '🇫🇷', bcp: 'fr-FR', badge: 'Romantis',
+        learners: '19K pelajar',
+        vocab: [
+          { word: 'le garçon', trans: 'anak laki-laki', phon: '/lə ɡaʁ.sɔ̃/', illus: 'boy', ex: 'Le garçon lit un livre.' },
+          { word: 'la fille', trans: 'anak perempuan', phon: '/la fij/', illus: 'girl', ex: 'La fille est contente.' },
+          { word: "l'homme", trans: 'pria', phon: '/lɔm/', illus: 'man', ex: "L'homme boit un café." },
+          { word: "l'orange", trans: 'jeruk', phon: '/lɔ.ʁɑ̃ʒ/', illus: 'orange', ex: "L'orange est délicieuse." },
+          { word: 'le chat', trans: 'kucing', phon: '/lə ʃa/', illus: 'cat', ex: 'Le chat dort.' },
+          { word: 'la pomme', trans: 'apel', phon: '/la pɔm/', illus: 'apple', ex: 'Je mange une pomme.' },
+          { word: 'le café', trans: 'kopi', phon: '/lə ka.fe/', illus: 'coffee', ex: 'Un café, s’il vous plaît.' },
+          { word: "l'eau", trans: 'air', phon: '/lo/', illus: 'water', ex: "De l'eau fraîche." },
+          { word: 'le livre', trans: 'buku', phon: '/lə livʁ/', illus: 'book', ex: "J'aime ce livre." },
+          { word: 'la maison', trans: 'rumah', phon: '/la mɛ.zɔ̃/', illus: 'house', ex: 'La maison est belle.' },
+          { word: 'le pain', trans: 'roti', phon: '/lə pɛ̃/', illus: 'bread', ex: 'Le pain français.' },
+          { word: 'le chien', trans: 'anjing', phon: '/lə ʃjɛ̃/', illus: 'dog', ex: 'Le chien joue.' },
+        ],
+        sentences: [
+          { prompt: 'Je bois un café', trans: 'Saya minum kopi', tokens: ['Je', 'bois', 'un', 'café', 'pomme', 'chat'] },
+          { prompt: 'Le garçon lit un livre', trans: 'Anak laki-laki membaca buku', tokens: ['Le', 'garçon', 'lit', 'un', 'livre', 'eau'] },
+          { prompt: "J'aime la maison", trans: 'Saya suka rumah ini', tokens: ["J'aime", 'la', 'maison', 'le', 'pain'] },
+        ],
+        speaking: [
+          { phrase: 'Bonjour, comment allez-vous ?', meaning: 'Halo, apa kabar? (sopan)' },
+          { phrase: 'Merci beaucoup, bonne journée', meaning: 'Terima kasih banyak, semoga harimu indah' },
+        ],
+        grammar: [
+          { title: '1. Gender Kata Benda (le / la / l’)', desc: 'Semua kata benda Prancis bergender: "le" untuk maskulin, "la" untuk feminin, dan "l’" jika kata dimulai vokal/h senyap.', ex: "le chat (maskulin) · la pomme (feminin) · l'orange (vokal)" },
+          { title: '2. Konjugasi Kata Kerja "être" (adalah)', desc: 'Bentuk dasar kata kerja paling penting: je suis, tu es, il/elle est, nous sommes.', ex: 'Je suis étudiant. (Saya seorang pelajar.)' },
+          { title: '3. Huruf Akhir yang Sering Senyap', desc: 'Banyak huruf konsonan di akhir kata (seperti t, s, d, p) tidak diucapkan.', ex: 'chat → dibaca "sya" · pain → dibaca "pã"' },
+        ],
+        roleplay: {
+          title: 'Di Toko Roti Paris 🥐',
+          partner: 'Camille (Pemilik Toko)',
+          greeting: 'Bonjour ! Bienvenue à la boulangerie. Que désirez-vous ?',
+          greetingTrans: 'Halo! Selamat datang di toko roti. Apa yang kamu inginkan?',
+          suggestions: ["Je voudrais du pain, s'il vous plaît", 'Un café et un croissant', "C'est combien ?"],
+          replies: [
+            { keys: ['pain', 'croissant', 'baguette', 'roti'], text: 'Bien sûr ! Voici du pain tout chaud. Avec ceci ?', trans: 'Tentu saja! Ini roti hangatnya. Ada tambahan lagi?', tip: '💡 Tip: "S’il vous plaît" artinya "tolong/silakan" (sopan).' },
+            { keys: ['combien', 'prix', 'harga'], text: "C'est quatre euros cinquante, s'il vous plaît. Merci !", trans: 'Harganya 4,50 euro. Terima kasih!', tip: '💡 Tip: Balas dengan "Merci beaucoup, au revoir !"' },
+          ],
+          fallback: { text: 'Très bien ! Tout est prêt. Passez une excellente journée à Paris !', trans: 'Baik sekali! Semuanya siap. Selamat menikmati hari di Paris!', tip: '💡 Tip: Ucapkan "Bonne journée !" saat pamit.' }
+        },
+        placement: [
+          { q: 'Manakah yang berarti "anak laki-laki" dalam bahasa Prancis?', opts: ['la fille', 'le garçon', "l'orange", 'le chat'], a: 1 },
+          { q: 'Artikel yang tepat untuk kata "orange" adalah:', opts: ['le orange', 'la orange', "l'orange", 'les orange'], a: 2 },
+          { q: 'Terjemahan dari "Merci beaucoup" adalah:', opts: ['Sampai jumpa', 'Terima kasih banyak', 'Apa kabar?', 'Selamat malam'], a: 1 },
+          { q: 'Lengkapi: "Je ___ étudiant."', opts: ['est', 'es', 'suis', 'sont'], a: 2 },
+        ]
+      },
+      id: {
+        id: 'id', name: 'Bahasa Indonesia', native: 'Bahasa Indonesia', flag: '🇮🇩', bcp: 'id-ID', badge: 'Nusantara',
+        learners: '28K pelajar',
+        vocab: [
+          { word: 'anak laki-laki', trans: 'the boy', phon: 'a·nak la·ki-la·ki', illus: 'boy', ex: 'Anak laki-laki itu membaca buku.' },
+          { word: 'anak perempuan', trans: 'the girl', phon: 'a·nak pe·rem·pu·an', illus: 'girl', ex: 'Anak perempuan itu tersenyum.' },
+          { word: 'pria', trans: 'the man', phon: 'pri·a', illus: 'man', ex: 'Pria itu memakai kacamata.' },
+          { word: 'jeruk', trans: 'orange', phon: 'je·ruk', illus: 'orange', ex: 'Jus jeruk ini sangat segar.' },
+          { word: 'kucing', trans: 'cat', phon: 'ku·cing', illus: 'cat', ex: 'Kucing saya suka tidur.' },
+          { word: 'apel', trans: 'apple', phon: 'a·pel', illus: 'apple', ex: 'Saya makan apel merah.' },
+          { word: 'kopi', trans: 'coffee', phon: 'ko·pi', illus: 'coffee', ex: 'Saya pesan kopi susu.' },
+          { word: 'air', trans: 'water', phon: 'a·ir', illus: 'water', ex: 'Minum delapan gelas air.' },
+          { word: 'buku', trans: 'book', phon: 'bu·ku', illus: 'book', ex: 'Buku ini sangat menarik.' },
+          { word: 'rumah', trans: 'house', phon: 'ru·mah', illus: 'house', ex: 'Rumah kami dekat taman.' },
+          { word: 'roti', trans: 'bread', phon: 'ro·ti', illus: 'bread', ex: 'Sarapan roti dan selai.' },
+          { word: 'anjing', trans: 'dog', phon: 'an·jing', illus: 'dog', ex: 'Anjing itu berlari cepat.' },
+        ],
+        sentences: [
+          { prompt: 'Saya suka minum kopi', trans: 'I like drinking coffee', tokens: ['Saya', 'suka', 'minum', 'kopi', 'kucing', 'rumah'] },
+          { prompt: 'Anak itu membaca buku', trans: 'The child reads a book', tokens: ['Anak', 'itu', 'membaca', 'buku', 'air', 'tidur'] },
+          { prompt: 'Terima kasih banyak', trans: 'Thank you very much', tokens: ['Terima', 'kasih', 'banyak', 'sama'] },
+        ],
+        speaking: [
+          { phrase: 'Selamat pagi, senang bertemu Anda', meaning: 'Good morning, nice to meet you' },
+          { phrase: 'Boleh saya pesan satu kopi susu?', meaning: 'May I order one milk coffee?' },
+        ],
+        grammar: [
+          { title: '1. Tanpa Perubahan Bentuk Waktu (Tense)', desc: 'Kata kerja Bahasa Indonesia tidak berubah untuk masa lalu/sekarang/depan. Cukup tambahkan kata keterangan waktu: sudah, sedang, akan.', ex: 'Saya sudah makan. · Saya sedang makan. · Saya akan makan.' },
+          { title: '2. Struktur S-P-O & Kata Sifat di Belakang', desc: 'Kata sifat selalu ditempatkan sesudah kata benda (hukum D-M: Diterangkan-Menerangkan).', ex: 'rumah besar (house big) · kucing lucu (cat cute)' },
+          { title: '3. Imbuhan meN- dan Formal vs Santai', desc: 'Imbuhan me- membuat kalimat lebih baku/formal, sedangkan percakapan harian sering menghilangkan imbuhan.', ex: 'Formal: Saya membaca buku. · Santai: Aku lagi baca buku.' },
+        ],
+        roleplay: {
+          title: 'Di Warung Kopi Jakarta ☕',
+          partner: 'Budi (Barista)',
+          greeting: 'Halo kak! Selamat datang di Kopi Senja. Mau pesan apa hari ini?',
+          greetingTrans: 'Hi! Welcome to Kopi Senja. What would you like to order today?',
+          suggestions: ['Pesan kopi susu gula aren satu', 'Ada teh manis dingin?', 'Berapa totalnya kak?'],
+          replies: [
+            { keys: ['kopi', 'latte', 'aren'], text: 'Siap kak! Kopi susu gula arennya mau normal sugar atau less sugar?', trans: 'Sure! Do you want normal sugar or less sugar for the palm sugar milk coffee?', tip: '💡 Tip: "Less sugar" atau "manis sedang" populer di kedai kopi Indonesia.' },
+            { keys: ['teh', 'air'], text: 'Ada banget kak! Es teh manis segar siap dibuat. Mau tambah roti bakar juga?', trans: 'Yes we do! Iced sweet tea is ready. Want toasted bread too?', tip: '💡 Tip: Gunakan kata "boleh" untuk menyetujui dengan ramah.' },
+            { keys: ['berapa', 'total', 'harga'], text: 'Totalnya Rp28.000 kak. Bisa bayar pakai QRIS atau tunai!', trans: 'The total is Rp28,000. You can pay with QRIS or cash!', tip: '💡 Tip: "QRIS" adalah metode pembayaran kode QR nasional di Indonesia.' },
+          ],
+          fallback: { text: 'Oke siap kak! Mohon ditunggu sebentar ya, pesanannya langsung dibuatkan.', trans: 'Okay got it! Please wait a moment, your order is being made.', tip: '💡 Tip: Ucapkan "Terima kasih, kak!"' }
+        },
+        placement: [
+          { q: 'Urutan yang benar untuk "red apple" dalam Bahasa Indonesia:', opts: ['merah apel', 'apel merah', 'ini merah apel', 'apel adalah'], a: 1 },
+          { q: 'Kata penanda masa lampau yang tepat:', opts: ['akan', 'sedang', 'sudah', 'nanti'], a: 2 },
+          { q: 'Bentuk sopan memesan makanan:', opts: ['Kasih saya kopi', 'Boleh saya pesan kopi?', 'Mau kopi cepat', 'Bawa kopi'], a: 1 },
+          { q: 'Jawaban paling ramah untuk "Terima kasih":', opts: ['Tidak apa', 'Sama-sama', 'Sampai jumpa', 'Maaf'], a: 1 },
+        ]
+      },
+      es: {
+        id: 'es', name: 'Bahasa Spanyol', native: 'Español', flag: '🇪🇸', bcp: 'es-ES', badge: 'Global',
+        learners: '24K pelajar',
+        vocab: [
+          { word: 'el niño', trans: 'anak laki-laki', phon: 'el NI-nyo', illus: 'boy', ex: 'El niño lee un libro.' },
+          { word: 'la niña', trans: 'anak perempuan', phon: 'la NI-nya', illus: 'girl', ex: 'La niña bebe agua.' },
+          { word: 'la naranja', trans: 'jeruk', phon: 'la na-RAN-ja', illus: 'orange', ex: 'La naranja es dulce.' },
+          { word: 'el gato', trans: 'kucing', phon: 'el GA-to', illus: 'cat', ex: 'El gato duerme.' },
+          { word: 'la manzana', trans: 'apel', phon: 'la man-SA-na', illus: 'apple', ex: 'Una manzana roja.' },
+          { word: 'el café', trans: 'kopi', phon: 'el ka-FE', illus: 'coffee', ex: 'Un café, por favor.' },
+          { word: 'el agua', trans: 'air', phon: 'el A-gwa', illus: 'water', ex: 'Agua fría.' },
+          { word: 'el pan', trans: 'roti', phon: 'el pan', illus: 'bread', ex: 'Pan fresco.' },
+        ],
+        sentences: [
+          { prompt: 'Yo bebo agua', trans: 'Saya minum air', tokens: ['Yo', 'bebo', 'agua', 'pan', 'gato'] },
+          { prompt: 'Un café por favor', trans: 'Satu kopi, tolong', tokens: ['Un', 'café', 'por', 'favor', 'libro'] },
+        ],
+        speaking: [{ phrase: '¡Hola! Mucho gusto', meaning: 'Halo! Senang bertemu denganmu' }],
+        grammar: [
+          { title: '1. Artikel "el" dan "la"', desc: 'Kata berakhiran -o umumnya maskulin (el), berakhiran -a umumnya feminin (la).', ex: 'el gato · la casa · el libro · la manzana' },
+        ],
+        roleplay: {
+          title: 'Di Plaza Madrid 🇪🇸', partner: 'Mateo',
+          greeting: '¡Hola! ¿Cómo estás hoy?', greetingTrans: 'Halo! Apa kabarmu hari ini?',
+          suggestions: ['¡Estoy muy bien, gracias!', 'Quiero un café, por favor'],
+          replies: [{ keys: ['bien', 'good'], text: '¡Me alegro! Vamos a tomar un café.', trans: 'Senang mendengarnya! Ayo ngopi.' }],
+          fallback: { text: '¡Fantástico! Qué buen español hablas.', trans: 'Fantastis! Bahasa Spanyolmu bagus sekali.' }
+        },
+        placement: [{ q: 'Apa arti "el gato"?', opts: ['Anjing', 'Kucing', 'Roti', 'Air'], a: 1 }, { q: 'Arti "por favor":', opts: ['Maaf', 'Tolong', 'Halo', 'Sampai jumpa'], a: 1 }]
+      },
+      ko: {
+        id: 'ko', name: 'Bahasa Korea', native: '한국어', flag: '🇰🇷', bcp: 'ko-KR', badge: 'Tren',
+        learners: '33K pelajar',
+        vocab: [
+          { word: '고양이', trans: 'kucing', phon: 'go-yang-i', illus: 'cat', ex: '귀여운 고양이예요.' },
+          { word: '사과', trans: 'apel', phon: 'sa-gwa', illus: 'apple', ex: '사과를 먹어요.' },
+          { word: '커피', trans: 'kopi', phon: 'keo-pi', illus: 'coffee', ex: '아이스 커피 주세요.' },
+          { word: '물', trans: 'air', phon: 'mul', illus: 'water', ex: '물을 마셔요.' },
+          { word: '책', trans: 'buku', phon: 'chaek', illus: 'book', ex: '책을 읽어요.' },
+          { word: '빵', trans: 'roti', phon: 'ppang', illus: 'bread', ex: '맛있는 빵.' },
+          { word: '집', trans: 'rumah', phon: 'jip', illus: 'house', ex: '우리 집.' },
+          { word: '강아지', trans: 'anjing', phon: 'gang-a-ji', illus: 'dog', ex: '강아지가 귀여워요.' },
+        ],
+        sentences: [
+          { prompt: '커피 주세요', trans: 'Minta kopi, tolong', tokens: ['커피', '주세요', '물', '책'] },
+          { prompt: '물을 마셔요', trans: 'Minum air', tokens: ['물을', '마셔요', '사과를'] },
+        ],
+        speaking: [{ phrase: '안녕하세요, 반갑습니다', meaning: 'Halo, senang bertemu Anda' }],
+        grammar: [
+          { title: '1. Akhiran Sopan ～예요 / ～아요 / ～어요', desc: 'Tambahkan akhiran sopan di akhir kata kerja agar terdengar ramah dan sopan kepada orang yang baru dikenal.', ex: '물을 마셔요 (Minum air) · 사과예요 (Ini apel).' },
+        ],
+        roleplay: {
+          title: 'Di Kafe Seoul 🇰🇷', partner: 'Jisoo',
+          greeting: '안녕하세요! 무엇을 주문하시겠어요?', greetingTrans: 'Halo! Mau pesan apa?',
+          suggestions: ['아이스 아메리카노 주세요', '감사합니다!'],
+          replies: [{ keys: ['아이스', '커피', 'coffee'], text: '네! 금방 준비해 드릴게요.', trans: 'Baik! Segera saya siapkan.' }],
+          fallback: { text: '알겠습니다! 맛있게 드세요!', trans: 'Baik! Selamat menikmati!' }
+        },
+        placement: [{ q: 'Apa arti "물 (mul)"?', opts: ['Air', 'Api', 'Roti', 'Rumah'], a: 0 }, { q: 'Arti "감사합니다":', opts: ['Halo', 'Terima kasih', 'Permisi', 'Selamat tidur'], a: 1 }]
+      },
+      de: {
+        id: 'de', name: 'Bahasa Jerman', native: 'Deutsch', flag: '🇩🇪', bcp: 'de-DE', badge: 'Karier',
+        learners: '14K pelajar',
+        vocab: [
+          { word: 'der Junge', trans: 'anak laki-laki', phon: 'der YUN-ge', illus: 'boy', ex: 'Der Junge liest.' },
+          { word: 'das Mädchen', trans: 'anak perempuan', phon: 'das MAED-khen', illus: 'girl', ex: 'Das Mädchen lacht.' },
+          { word: 'die Katze', trans: 'kucing', phon: 'di KAT-se', illus: 'cat', ex: 'Die Katze schläft.' },
+          { word: 'der Apfel', trans: 'apel', phon: 'der AP-fel', illus: 'apple', ex: 'Ich esse einen Apfel.' },
+          { word: 'der Kaffee', trans: 'kopi', phon: 'der KA-fe', illus: 'coffee', ex: 'Ein Kaffee, bitte.' },
+          { word: 'das Wasser', trans: 'air', phon: 'das VA-ser', illus: 'water', ex: 'Kaltes Wasser.' },
+          { word: 'das Buch', trans: 'buku', phon: 'das bukh', illus: 'book', ex: 'Das Buch ist gut.' },
+          { word: 'das Brot', trans: 'roti', phon: 'das brot', illus: 'bread', ex: 'Frisches Brot.' },
+        ],
+        sentences: [
+          { prompt: 'Ich trinke Wasser', trans: 'Saya minum air', tokens: ['Ich', 'trinke', 'Wasser', 'Buch', 'Katze'] },
+          { prompt: 'Ein Kaffee bitte', trans: 'Satu kopi, tolong', tokens: ['Ein', 'Kaffee', 'bitte', 'Brot'] },
+        ],
+        speaking: [{ phrase: 'Guten Tag, wie geht es Ihnen?', meaning: 'Selamat siang, apa kabar?' }],
+        grammar: [{ title: '1. Tiga Gender Kata Benda (der, die, das)', desc: 'Semua kata benda dalam Bahasa Jerman selalu diawali huruf kapital dan memiliki artikel der (maskulin), die (feminin), atau das (netral).', ex: 'der Kaffee · die Katze · das Buch' }],
+        roleplay: {
+          title: 'Di Berlin 🇩🇪', partner: 'Lukas',
+          greeting: 'Hallo! Willkommen in Berlin. Möchtest du einen Kaffee?', greetingTrans: 'Halo! Selamat datang di Berlin. Mau kopi?',
+          suggestions: ['Ja, bitte!', 'Danke sehr!'],
+          replies: [{ keys: ['ja', 'kaffee'], text: 'Super! Hier ist dein Kaffee.', trans: 'Mantap! Ini kopimu.' }],
+          fallback: { text: 'Alles klar! Einen schönen Tag noch.', trans: 'Baik! Semoga harimu menyenangkan.' }
+        },
+        placement: [{ q: 'Ciri khas penulisan kata benda Bahasa Jerman:', opts: ['Selalu huruf kecil', 'Selalu diawali huruf kapital', 'Selalu miring', 'Tanpa vokal'], a: 1 }]
+      },
+      zh: {
+        id: 'zh', name: 'Bahasa Mandarin', native: '中文', flag: '🇨🇳', bcp: 'zh-CN', badge: 'Bisnis',
+        learners: '21K pelajar',
+        vocab: [
+          { word: '男孩', trans: 'anak laki-laki', phon: 'nán hái', illus: 'boy', ex: '男孩在看书。' },
+          { word: '猫', trans: 'kucing', phon: 'māo', illus: 'cat', ex: '小猫很可爱。' },
+          { word: '苹果', trans: 'apel', phon: 'píng guǒ', illus: 'apple', ex: '我吃苹果。' },
+          { word: '咖啡', trans: 'kopi', phon: 'kā fēi', illus: 'coffee', ex: '一杯咖啡。' },
+          { word: '水', trans: 'air', phon: 'shuǐ', illus: 'water', ex: '我喝水。' },
+          { word: '书', trans: 'buku', phon: 'shū', illus: 'book', ex: '一本书。' },
+          { word: '面包', trans: 'roti', phon: 'miàn bāo', illus: 'bread', ex: '热面包。' },
+          { word: '茶', trans: 'teh', phon: 'chá', illus: 'tea', ex: '绿茶很好喝。' },
+        ],
+        sentences: [
+          { prompt: '我 喝 水', trans: 'Saya minum air', tokens: ['我', '喝', '水', '猫', '书'] },
+          { prompt: '谢谢 你', trans: 'Terima kasih', tokens: ['谢谢', '你', '好', '茶'] },
+        ],
+        speaking: [{ phrase: '你好，很高兴认识你', meaning: 'Halo, senang mengenalmu' }],
+        grammar: [{ title: '1. Empat Nada Dasar (Tones)', desc: 'Perbedaan nada pengucapan pada suku kata Mandarin dapat mengubah arti kata sepenuhnya.', ex: 'mā (ibu) · má (rami) · mǎ (kuda) · mà (memarahi)' }],
+        roleplay: {
+          title: 'Di Kedai Teh Shanghai 🍵', partner: 'Mei',
+          greeting: '你好！你想喝什么茶？', greetingTrans: 'Halo! Kamu ingin minum teh apa?',
+          suggestions: ['我想喝绿茶', '谢谢！'],
+          replies: [{ keys: ['茶', 'tea', '绿茶'], text: '好的！马上给你泡绿茶。', trans: 'Baik! Segera saya seduhkan teh hijau.' }],
+          fallback: { text: '太好了！请慢用。', trans: 'Bagus sekali! Silakan dinikmati.' }
+        },
+        placement: [{ q: 'Apa arti "水 (shuǐ)"?', opts: ['Air', 'Teh', 'Buku', 'Kucing'], a: 0 }]
+      }
+    };
+
+    const LANG_ORDER = ['en', 'ja', 'fr', 'id', 'es', 'ko', 'de', 'zh'];
+
+    const DEFAULT_POSTS = [
+      {
+        id: 'p1', author: 'Alya N.', avatar: '👩🏻‍💻', color: '#6C5CE7', lang: 'en', time: '12 mnt lalu',
+        text: 'Yesterday I go to the café and drink a hot latte. Is this sentence okay?',
+        correction: 'Coba ubah ke past tense: "Yesterday I went to the café and drank a hot latte." ✨',
+        likes: 14, liked: false, voice: false
+      },
+      {
+        id: 'p2', author: 'Kenji T.', avatar: '👨🏻‍🎨', color: '#FF6B4A', lang: 'ja', time: '48 mnt lalu',
+        text: 'Halo teman-teman! Kalau di Bahasa Indonesia lebih natural "Saya mau makan" atau "Aku mau makan" saat ngobrol sama teman?',
+        correction: 'Saat ngobrol santai dengan teman, "Aku mau makan" jauh lebih natural dan akrab! 🙌',
+        likes: 22, liked: false, voice: true, dur: '0:08'
+      },
+      {
+        id: 'p3', author: 'Nadia P.', avatar: '🧑🏻‍🎓', color: '#00C99A', lang: 'fr', time: '2 jam lalu',
+        text: 'Tips cepat menghafal gender Prancis: hampir semua kata berakhiran -tion dan -té itu feminin (la)!',
+        correction: '', likes: 31, liked: false, voice: false
+      }
+    ];
+
+    /* =====================================================================
+       3. PERSISTENT STATE (localStorage + Cross-Device Sync Code)
+       ===================================================================== */
+    const STORAGE_KEY = 'lumalingo_state_v2';
+
+    const DEFAULT_STATE = {
+      onboarded: false,
+      lang: 'fr',
+      dailyGoalMin: 10,
+      xp: 40,
+      todayXp: 0,
+      streak: 1,
+      lastStudyDate: '',
+      hearts: 5,
+      weeklyXp: [20, 35, 15, 50, 40, 25, 0],
+      completedLessons: {},
+      levelByLang: {},
+      srs: {},
+      quizHistory: [],
+      posts: DEFAULT_POSTS,
+      soundOn: true,
+      remindersOn: false,
+      lastSyncedAt: 'Baru saja (Lokal)',
+      user: {
+        name: 'Pembelajar Luma',
+        email: '',
+        provider: 'guest',
+        avatar: '🦉'
+      }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          user: { ...DEFAULT_STATE.user, ...(parsed.user || {}) }
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    let state = loadState();
+    let activeTab = 'learn';
+    let practiceSubTab = 'ai';
+    let activeLesson = null;
+    let flashcardIndex = 0;
+    let flashcardFlipped = false;
+    let chatMessages = [];
+    let audioCtx = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // Ignore storage quota issues safely
+      }
+    }
+
+    function goalXpTarget() {
+      return state.dailyGoalMin === 5 ? 10 : state.dailyGoalMin === 10 ? 20 : state.dailyGoalMin === 15 ? 30 : 50;
+    }
+
+    function todayISO() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    function currentLangObj() {
+      return LANGUAGES[state.lang] || LANGUAGES.en;
+    }
+
+    /* =====================================================================
+       4. SOUND EFFECTS (Web Audio Synth) + TTS + SPEECH RECOGNITION
+       ===================================================================== */
+    function playFx(type = 'tap') {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'tap') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(720, now + 0.06);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now); osc.stop(now + 0.08);
+        } else if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now); osc.stop(now + 0.34);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(150, now + 0.22);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now); osc.stop(now + 0.24);
+        } else if (type === 'fanfare') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.connect(g); g.connect(audioCtx.destination);
+            const t = now + idx * 0.11;
+            o.frequency.setValueAtTime(f, t);
+            g.gain.setValueAtTime(0.13, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+            o.start(t); o.stop(t + 0.35);
+          });
+        }
+      } catch { /* silent fallback */ }
+    }
+
+    function speakText(text, langBcp = currentLangObj().bcp, rate = 0.95) {
+      playFx('tap');
+      if (!('speechSynthesis' in window)) {
+        toast('Audio TTS tidak didukung browser ini');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(text);
+        utt.lang = langBcp;
+        utt.rate = rate;
+        window.speechSynthesis.speak(utt);
+      } catch {
+        toast('Gagal memutar audio');
+      }
+    }
+
+    function startSpeechCheck(targetPhrase, langBcp, onResult, onStatus) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        onStatus('mode_sim');
+        setTimeout(() => {
+          onResult(targetPhrase, 92, true);
+        }, 1200);
+        return;
+      }
+      try {
+        const rec = new SR();
+        rec.lang = langBcp;
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        onStatus('listening');
+        rec.onresult = (ev) => {
+          const heard = ev.results[0][0].transcript;
+          const score = similarityScore(heard, targetPhrase);
+          onResult(heard, score, false);
+        };
+        rec.onerror = () => {
+          onStatus('mode_sim');
+          setTimeout(() => onResult(targetPhrase, 90, true), 900);
+        };
+        rec.start();
+      } catch {
+        onStatus('mode_sim');
+        setTimeout(() => onResult(targetPhrase, 90, true), 900);
+      }
+    }
+
+    function normalizeTxt(s) {
+      return (s || '').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '').trim();
+    }
+
+    function similarityScore(a, b) {
+      const wa = normalizeTxt(a).split(/\s+/).filter(Boolean);
+      const wb = normalizeTxt(b).split(/\s+/).filter(Boolean);
+      if (!wb.length) return 100;
+      if (normalizeTxt(a) === normalizeTxt(b)) return 100;
+      let hit = 0;
+      wb.forEach(w => { if (wa.includes(w)) hit++; });
+      return Math.min(100, Math.round((hit / wb.length) * 100));
+    }
+
+    /* =====================================================================
+       5. UI HELPERS (Toast, Confetti, Modal, Screen Switcher)
+       ===================================================================== */
+    let toastTimer = null;
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function fireConfetti() {
+      const layer = document.getElementById('confettiLayer');
+      const colors = ['#6C5CE7', '#00C99A', '#FF6B4A', '#FFB829', '#FF477E', '#1CB0F6'];
+      for (let i = 0; i < 42; i++) {
+        const p = document.createElement('div');
+        p.className = 'confetti-piece';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.background = colors[i % colors.length];
+        p.style.animationDuration = (1.8 + Math.random() * 1.4) + 's';
+        p.style.animationDelay = (Math.random() * 0.35) + 's';
+        layer.appendChild(p);
+        setTimeout(() => p.remove(), 3600);
+      }
+    }
+
+    function openModal(html) {
+      document.getElementById('modalContent').innerHTML = html;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('screen-' + id);
+      if (target) target.classList.add('active');
+      const sidebar = document.getElementById('desktopSidebar');
+      sidebar.classList.toggle('hidden-sidebar', id !== 'app');
+      if (id === 'app') {
+        updateHeaderStats();
+        renderActiveTab();
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function updateHeaderStats() {
+      const l = currentLangObj();
+      document.getElementById('topLangFlag').textContent = l.flag;
+      document.getElementById('topLangCode').textContent = l.id.toUpperCase();
+      document.getElementById('topStreakVal').textContent = state.streak;
+      document.getElementById('topXpVal').textContent = state.xp;
+      document.getElementById('topHeartsVal').textContent = state.hearts;
+    }
+
+    function setActiveTab(tab) {
+      playFx('tap');
+      activeTab = tab;
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === tab);
+      });
+      document.querySelectorAll('#screen-app .view-scroll').forEach(v => v.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      renderActiveTab();
+    }
+
+    function renderActiveTab() {
+      if (activeTab === 'learn') renderLearnTab();
+      else if (activeTab === 'cards') renderCardsTab();
+      else if (activeTab === 'practice') renderPracticeTab();
+      else if (activeTab === 'community') renderCommunityTab();
+      else if (activeTab === 'profile') renderProfileTab();
+    }
+
+    /* =====================================================================
+       6. ONBOARDING SCREENS (1 → 2 → 3 → First Lesson → 5 → 6)
+       ===================================================================== */
+    function initMascots() {
+      document.getElementById('welcomeMascot').innerHTML = mascotSVG('happy', 152);
+      document.getElementById('goalMascot').innerHTML = mascotSVG('sport', 106);
+      document.getElementById('completeMascot').innerHTML = mascotSVG('celebrate', 98);
+      document.getElementById('profilePromptMascot').innerHTML = mascotSVG('excited', 148);
+    }
+
+    function renderLangPicker(containerId, selectedId, onSelect) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = LANG_ORDER.map(code => {
+        const l = LANGUAGES[code];
+        return `
+          <div class="lang-row ${selectedId === code ? 'selected' : ''}" data-lang="${code}">
+            <span class="lang-flag">${l.flag}</span>
+            <div class="lang-meta">
+              <div class="lang-name">${l.name}</div>
+              <div class="lang-sub">${l.native} · ${l.learners}</div>
+            </div>
+            <span class="lang-badge">${l.badge}</span>
+          </div>`;
+      }).join('');
+      el.querySelectorAll('.lang-row').forEach(row => {
+        row.addEventListener('click', () => {
+          playFx('tap');
+          el.querySelectorAll('.lang-row').forEach(r => r.classList.remove('selected'));
+          row.classList.add('selected');
+          onSelect(row.dataset.lang);
+        });
+      });
+    }
+
+    function setupOnboarding() {
+      renderLangPicker('langPickerList', state.lang, (code) => {
+        state.lang = code;
+        saveState();
+      });
+
+      document.getElementById('btnGetStarted').addEventListener('click', () => {
+        playFx('tap');
+        showScreen('lang');
+      });
+
+      document.getElementById('btnHaveAccount').addEventListener('click', () => {
+        playFx('tap');
+        showOAuthModal('signin');
+      });
+
+      document.getElementById('welcomeSoundBtn').addEventListener('click', (e) => {
+        state.soundOn = !state.soundOn;
+        saveState();
+        e.currentTarget.textContent = state.soundOn ? '🔊' : '🔇';
+        toast(state.soundOn ? 'Efek suara aktif' : 'Efek suara senyap');
+      });
+
+      document.querySelectorAll('[data-go-back]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          playFx('tap');
+          showScreen(btn.dataset.goBack);
+        });
+      });
+
+      document.getElementById('btnConfirmLang').addEventListener('click', () => {
+        playFx('tap');
+        showScreen('goal');
+      });
+
+      document.querySelectorAll('#goalCardList .goal-option').forEach(opt => {
+        opt.addEventListener('click', () => {
+          playFx('tap');
+          document.querySelectorAll('#goalCardList .goal-option').forEach(o => o.classList.remove('selected'));
+          opt.classList.add('selected');
+          state.dailyGoalMin = Number(opt.dataset.goal);
+          saveState();
+        });
+      });
+
+      document.getElementById('btnConfirmGoal').addEventListener('click', () => {
+        playFx('tap');
+        state.onboarded = true;
+        saveState();
+        startLesson('u1-l1', 'Dasar 1', true);
+      });
+
+      document.getElementById('btnSkipToApp').addEventListener('click', () => {
+        playFx('tap');
+        state.onboarded = true;
+        saveState();
+        showScreen('app');
+      });
+
+      document.getElementById('btnCompleteContinue').addEventListener('click', () => {
+        playFx('tap');
+        if (activeLesson && activeLesson.isFirst && state.user.provider === 'guest') {
+          showScreen('create-profile');
+        } else {
+          showScreen('app');
+        }
+      });
+
+      document.getElementById('btnPromptGoogle').addEventListener('click', () => handleOAuth('google', true));
+      document.getElementById('btnPromptApple').addEventListener('click', () => handleOAuth('apple', true));
+      document.getElementById('btnPromptCreateManual').addEventListener('click', () => showManualProfileModal(true));
+      document.getElementById('btnPromptLater').addEventListener('click', () => {
+        playFx('tap');
+        showScreen('app');
+      });
+    }
+
+    /* =====================================================================
+       7. BITE-SIZED LESSON ENGINE (4 Types: Visual 2x2, Listen, Sentence, Speak)
+       ===================================================================== */
+    function buildLessonQuestions(langObj, lessonId) {
+      const vocab = langObj.vocab;
+      const pick = (arr, n) => [...arr].sort(() => Math.random() - 0.5).slice(0, n);
+
+      const questions = [];
+
+      // Q1: Classic 2x2 Illustrated Card Pick (Matches Screenshot #4!)
+      const cardPool = pick(vocab, 4);
+      const q1Target = cardPool[0];
+      questions.push({
+        type: 'visual',
+        badge: '🖼️ Pilih Gambar',
+        prompt: `Manakah dari ini yang artinya "${q1Target.trans}"?`,
+        options: cardPool.sort(() => Math.random() - 0.5),
+        answerWord: q1Target.word,
+        answerText: q1Target.word
+      });
+
+      // Q2: Listening Comprehension (Native Audio TTS)
+      const q2Pool = pick(vocab.filter(v => v.word !== q1Target.word), 4);
+      const q2Target = q2Pool[0];
+      questions.push({
+        type: 'listen',
+        badge: '🎧 Dengarkan & Pilih',
+        prompt: 'Dengarkan audio lalu pilih arti yang benar:',
+        audioText: q2Target.word,
+        phon: q2Target.phon,
+        options: q2Pool.sort(() => Math.random() - 0.5),
+        answerWord: q2Target.word,
+        answerText: q2Target.trans
+      });
+
+      // Q3: Second Visual Card Pick
+      const q3Pool = pick(vocab.filter(v => v.word !== q1Target.word && v.word !== q2Target.word), 4);
+      const q3Target = q3Pool[0] || vocab[0];
+      questions.push({
+        type: 'visual',
+        badge: '🖼️ Pilih Gambar',
+        prompt: `Pilih gambar untuk "${q3Target.word}"`,
+        showMeaningHint: false,
+        options: q3Pool.sort(() => Math.random() - 0.5),
+        answerWord: q3Target.word,
+        answerText: q3Target.trans,
+        displayMode: 'trans'
+      });
+
+      // Q4: Sentence Builder (Word Chips)
+      const sentPool = langObj.sentences || [];
+      if (sentPool.length) {
+        const s = sentPool[Math.floor(Math.random() * sentPool.length)];
+        questions.push({
+          type: 'sentence',
+          badge: '🧩 Susun Kalimat',
+          prompt: `Susun kalimat: "${s.trans}"`,
+          answerText: s.prompt,
+          tokens: [...s.tokens].sort(() => Math.random() - 0.5)
+        });
+      }
+
+      // Q5: Pronunciation / Speaking Check (Web Speech API + Graceful Sim)
+      const spPool = langObj.speaking || [];
+      if (spPool.length && !lessonId.endsWith('l2')) {
+        const sp = spPool[Math.floor(Math.random() * spPool.length)];
+        questions.push({
+          type: 'speak',
+          badge: '🎤 Latihan Bicara',
+          prompt: 'Ucapkan kalimat ini dengan lantang:',
+          phrase: sp.phrase,
+          meaning: sp.meaning,
+          answerText: sp.phrase
+        });
+      }
+
+      return questions;
+    }
+
+    function startLesson(lessonId, title, isFirst = false) {
+      if (state.hearts <= 0) {
+        showHeartsModal();
+        return;
+      }
+      const langObj = currentLangObj();
+      activeLesson = {
+        id: lessonId,
+        title,
+        isFirst,
+        lang: langObj.id,
+        questions: buildLessonQuestions(langObj, lessonId),
+        index: 0,
+        correctCount: 0,
+        selected: null,
+        selectedChips: [],
+        spokenPass: false,
+        checked: false,
+        lastCorrect: false
+      };
+      showScreen('lesson');
+      renderLessonQuestion();
+    }
+
+    function renderLessonQuestion() {
+      const L = activeLesson;
+      const q = L.questions[L.index];
+      const langObj = currentLangObj();
+      const pct = Math.round(((L.index) / L.questions.length) * 100);
+
+      document.getElementById('lessonProgressFill').style.width = Math.max(8, pct) + '%';
+      document.getElementById('lessonHeartsPill').textContent = `❤️ ${state.hearts}`;
+      document.getElementById('lessonFooter').className = 'lesson-footer';
+      document.getElementById('lessonFeedbackContent').innerHTML = '';
+
+      const actionBtn = document.getElementById('btnLessonAction');
+      const skipBtn = document.getElementById('btnSkipQuestion');
+      actionBtn.textContent = 'Periksa';
+      actionBtn.className = 'btn btn-mint btn-block';
+      actionBtn.disabled = true;
+      skipBtn.classList.toggle('hidden', q.type !== 'speak');
+
+      const body = document.getElementById('lessonBody');
+      if (q.type === 'visual') {
+        body.innerHTML = `
+          <div class="q-type-badge">${q.badge}</div>
+          <h2 class="q-prompt">${q.prompt}</h2>
+          <div class="quiz-grid-2x2">
+            ${q.options.map(opt => `
+              <button class="illus-choice" data-val="${escapeAttr(opt.word)}">
+                ${illusSVG(opt.illus, 82)}
+                <span class="label">${q.displayMode === 'trans' ? opt.trans : opt.word}</span>
+              </button>
+            `).join('')}
+          </div>`;
+        body.querySelectorAll('.illus-choice').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (L.checked) return;
+            L.selected = btn.dataset.val;
+            speakText(btn.dataset.val, langObj.bcp);
+            body.querySelectorAll('.illus-choice').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            actionBtn.disabled = false;
+          });
+        });
+      } else if (q.type === 'listen') {
+        body.innerHTML = `
+          <div class="q-type-badge">${q.badge}</div>
+          <h2 class="q-prompt">${q.prompt}</h2>
+          <div class="audio-prompt-card">
+            <button class="audio-btn-big" id="listenPlayBtn" title="Putar suara">🔊</button>
+            <div style="flex:1;">
+              <div style="font-weight:900; font-size:1.05rem;">Putar Audio Penutur</div>
+              <div class="small-muted">${q.phon}</div>
+              <button class="btn btn-outline btn-sm" id="listenSlowBtn" style="margin-top:8px;">🐢 Lambat (0.65x)</button>
+            </div>
+          </div>
+          <div class="text-options">
+            ${q.options.map(opt => `
+              <button class="text-opt" data-val="${escapeAttr(opt.word)}">
+                <span>${opt.trans}</span>
+                <span class="small-muted">${opt.word}</span>
+              </button>
+            `).join('')}
+          </div>`;
+        setTimeout(() => speakText(q.audioText, langObj.bcp), 260);
+        document.getElementById('listenPlayBtn').onclick = () => speakText(q.audioText, langObj.bcp, 0.95);
+        document.getElementById('listenSlowBtn').onclick = () => speakText(q.audioText, langObj.bcp, 0.65);
+        body.querySelectorAll('.text-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (L.checked) return;
+            playFx('tap');
+            L.selected = btn.dataset.val;
+            body.querySelectorAll('.text-opt').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            actionBtn.disabled = false;
+          });
+        });
+      } else if (q.type === 'sentence') {
+        L.selectedChips = [];
+        body.innerHTML = `
+          <div class="q-type-badge">${q.badge}</div>
+          <h2 class="q-prompt">${q.prompt}</h2>
+          <div class="sentence-zone" id="sentenceZone">
+            <span class="small-muted" id="zoneHint">Ketuk kata-kata di bawah untuk menyusun kalimat...</span>
+          </div>
+          <div class="chip-bank" id="chipBank">
+            ${q.tokens.map((t, i) => `<button class="word-chip" data-idx="${i}" data-tok="${escapeAttr(t)}">${t}</button>`).join('')}
+          </div>`;
+        const updateChips = () => {
+          const zone = document.getElementById('sentenceZone');
+          if (!L.selectedChips.length) {
+            zone.innerHTML = `<span class="small-muted">Ketuk kata-kata di bawah untuk menyusun kalimat...</span>`;
+            actionBtn.disabled = true;
+          } else {
+            zone.innerHTML = L.selectedChips.map((item, pos) =>
+              `<button class="word-chip" data-remove="${pos}">${item.tok}</button>`
+            ).join('');
+            zone.querySelectorAll('[data-remove]').forEach(rb => {
+              rb.addEventListener('click', () => {
+                if (L.checked) return;
+                playFx('tap');
+                const pos = Number(rb.dataset.remove);
+                const removed = L.selectedChips.splice(pos, 1)[0];
+                const orig = body.querySelector(`.chip-bank [data-idx="${removed.idx}"]`);
+                if (orig) orig.classList.remove('used');
+                updateChips();
+              });
+            });
+            actionBtn.disabled = false;
+          }
+        };
+        body.querySelectorAll('.chip-bank .word-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            if (L.checked || chip.classList.contains('used')) return;
+            speakText(chip.dataset.tok, langObj.bcp);
+            chip.classList.add('used');
+            L.selectedChips.push({ idx: chip.dataset.idx, tok: chip.dataset.tok });
+            updateChips();
+          });
+        });
+      } else if (q.type === 'speak') {
+        L.spokenPass = false;
+        body.innerHTML = `
+          <div class="q-type-badge">${q.badge}</div>
+          <h2 class="q-prompt">${q.prompt}</h2>
+          <div class="speak-box">
+            <div style="font-size:1.38rem; font-weight:900; color:var(--primary-dark);">${q.phrase}</div>
+            <div class="small-muted">${q.meaning}</div>
+            <button class="btn btn-outline btn-sm" id="speakListenBtn">🔊 Dengarkan Contoh</button>
+            <button class="mic-btn" id="micRecordBtn" title="Mulai rekam suara">🎤</button>
+            <div id="micStatus" class="small-muted">Ketuk mikrofon lalu baca kalimat di atas</div>
+          </div>`;
+        document.getElementById('speakListenBtn').onclick = () => speakText(q.phrase, langObj.bcp);
+        const micBtn = document.getElementById('micRecordBtn');
+        const statusEl = document.getElementById('micStatus');
+        micBtn.onclick = () => {
+          if (L.checked) return;
+          micBtn.classList.add('listening');
+          statusEl.innerHTML = `<div class="wave-bars"><span></span><span></span><span></span><span></span><span></span></div>`;
+          startSpeechCheck(
+            q.phrase, langObj.bcp,
+            (heard, score, simulated) => {
+              micBtn.classList.remove('listening');
+              L.spokenPass = score >= 55;
+              statusEl.innerHTML = simulated
+                ? `✨ Mode demo suara: Pelafalan terdeteksi <strong>${score}% mirip</strong>!`
+                : `Terdengar: "<em>${heard}</em>" · Skor kemiripan <strong>${score}%</strong>`;
+              actionBtn.disabled = false;
+              checkLessonAnswer();
+            },
+            (st) => {
+              if (st === 'mode_sim') {
+                statusEl.innerHTML = `🎤 Menganalisis suara... (mode simulasi browser)`;
+              }
+            }
+          );
+        };
+      }
+    }
+
+    function checkLessonAnswer() {
+      const L = activeLesson;
+      if (!L || L.checked) return;
+      const q = L.questions[L.index];
+      let isCorrect = false;
+
+      if (q.type === 'visual' || q.type === 'listen') {
+        isCorrect = L.selected === q.answerWord;
+        document.querySelectorAll('.illus-choice, .text-opt').forEach(b => {
+          if (b.dataset.val === q.answerWord) b.classList.add('correct');
+          else if (b.dataset.val === L.selected && !isCorrect) b.classList.add('wrong');
+        });
+      } else if (q.type === 'sentence') {
+        const userAns = normalizeTxt(L.selectedChips.map(x => x.tok).join(' '));
+        const expected = normalizeTxt(q.answerText);
+        isCorrect = userAns === expected;
+      } else if (q.type === 'speak') {
+        isCorrect = L.spokenPass;
+      }
+
+      L.checked = true;
+      L.lastCorrect = isCorrect;
+      const footer = document.getElementById('lessonFooter');
+      const fb = document.getElementById('lessonFeedbackContent');
+      const actionBtn = document.getElementById('btnLessonAction');
+      document.getElementById('btnSkipQuestion').classList.add('hidden');
+
+      if (isCorrect) {
+        L.correctCount++;
+        playFx('correct');
+        footer.className = 'lesson-footer correct';
+        fb.innerHTML = `
+          <div class="feedback-head">
+            <div class="feedback-icon">✓</div>
+            <div>
+              <div class="feedback-title">Benar sekali! 🎉</div>
+              <div class="feedback-detail">${q.answerText}</div>
+            </div>
+          </div>`;
+        actionBtn.className = 'btn btn-mint btn-block';
+      } else {
+        state.hearts = Math.max(0, state.hearts - 1);
+        saveState();
+        document.getElementById('lessonHeartsPill').textContent = `❤️ ${state.hearts}`;
+        playFx('wrong');
+        footer.className = 'lesson-footer wrong';
+        fb.innerHTML = `
+          <div class="feedback-head">
+            <div class="feedback-icon">✕</div>
+            <div>
+              <div class="feedback-title">Jawaban kurang tepat</div>
+              <div class="feedback-detail">Jawaban benar: <strong>${q.answerText}</strong></div>
+            </div>
+          </div>`;
+        actionBtn.className = 'btn btn-rose btn-block';
+      }
+      actionBtn.textContent = L.index === L.questions.length - 1 ? 'Selesaikan' : 'Lanjutkan';
+      actionBtn.disabled = false;
+    }
+
+    function finishLesson() {
+      const L = activeLesson;
+      const total = L.questions.length;
+      const acc = Math.round((L.correctCount / total) * 100);
+      const earnedXp = 10 + L.correctCount * 2;
+
+      // Update streak if first time today
+      const t = todayISO();
+      if (state.lastStudyDate !== t) {
+        const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        state.streak = state.lastStudyDate === yest ? state.streak + 1 : Math.max(1, state.streak);
+        state.lastStudyDate = t;
+        state.todayXp = 0;
+      }
+
+      state.xp += earnedXp;
+      state.todayXp += earnedXp;
+      state.weeklyXp[6] = state.todayXp;
+      state.completedLessons[`${L.lang}:${L.id}`] = { stars: acc >= 80 ? 3 : acc >= 50 ? 2 : 1, at: Date.now() };
+      state.quizHistory.unshift({
+        title: `${currentLangObj().flag} ${L.title}`,
+        xp: earnedXp,
+        acc,
+        date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+      });
+      state.quizHistory = state.quizHistory.slice(0, 12);
+      state.lastSyncedAt = 'Baru saja (Disimpan lokal)';
+      saveState();
+
+      // Render Complete Screen (Matches Screenshot #5!)
+      document.getElementById('lessonProgressFill').style.width = '100%';
+      document.getElementById('completeStreakNum').textContent = state.streak;
+      document.getElementById('completeTitle').textContent = `Pelajaran Selesai! +${earnedXp} XP`;
+      const rem = Math.max(0, goalXpTarget() - state.todayXp);
+      document.getElementById('completeSub').textContent = rem > 0
+        ? `Kamu butuh ${rem} XP lagi untuk mencapai target harian.`
+        : `Target harian tercapai! Mantap sekali! 🔥`;
+      document.getElementById('completeXpGain').textContent = `+${earnedXp}`;
+      document.getElementById('completeAcc').textContent = `${acc}%`;
+
+      const days = ['S', 'S', 'R', 'K', 'J', 'S', 'M'];
+      const todayIdx = (new Date().getDay() + 6) % 7;
+      document.getElementById('completeDaysRow').innerHTML = days.map((d, i) =>
+        `<div class="day-dot ${i <= todayIdx && (todayIdx - i) < state.streak ? 'active' : ''}">${d}</div>`
+      ).join('');
+
+      showScreen('complete');
+      playFx('fanfare');
+      fireConfetti();
+
+      const ring = document.getElementById('streakRingCircle');
+      const pct = Math.min(1, state.todayXp / goalXpTarget());
+      ring.style.strokeDashoffset = String(439.8 * (1 - Math.max(0.25, pct)));
+    }
+
+    document.getElementById('btnLessonAction').addEventListener('click', () => {
+      if (!activeLesson) return;
+      if (!activeLesson.checked) {
+        checkLessonAnswer();
+      } else {
+        if (activeLesson.index < activeLesson.questions.length - 1) {
+          activeLesson.index++;
+          activeLesson.checked = false;
+          activeLesson.selected = null;
+          renderLessonQuestion();
+        } else {
+          finishLesson();
+        }
+      }
+    });
+
+    document.getElementById('btnSkipQuestion').addEventListener('click', () => {
+      if (!activeLesson) return;
+      activeLesson.checked = true;
+      if (activeLesson.index < activeLesson.questions.length - 1) {
+        activeLesson.index++;
+        activeLesson.checked = false;
+        renderLessonQuestion();
+      } else {
+        finishLesson();
+      }
+    });
+
+    document.getElementById('btnExitLesson').addEventListener('click', () => {
+      playFx('tap');
+      showScreen('app');
+    });
+
+    /* =====================================================================
+       8. TAB 1: BELAJAR (Learning Path Roadmap)
+       ===================================================================== */
+    function renderLearnTab() {
+      const l = currentLangObj();
+      const target = goalXpTarget();
+      const goalPct = Math.min(100, Math.round((state.todayXp / target) * 100));
+      const userLevel = state.levelByLang[l.id] || 'A1 Pemula';
+      const dueCount = countDueCards(l.id);
+
+      const units = [
+        {
+          id: 'u1', title: 'Unit 1 · Sapaan & Dasar', sub: 'Kosakata harian, orang & benda', color: '',
+          nodes: [
+            { id: 'u1-l1', icon: '⭐', label: 'Dasar 1' },
+            { id: 'u1-l2', icon: '🎧', label: 'Dengar' },
+            { id: 'u1-l3', icon: '☕', label: 'Makan & Minum' },
+          ]
+        },
+        {
+          id: 'u2', title: 'Unit 2 · Percakapan Aktif', sub: 'Susun kalimat & latihan bicara', color: 'coral',
+          nodes: [
+            { id: 'u2-l1', icon: '🧩', label: 'Kalimat 1' },
+            { id: 'u2-l2', icon: '🎤', label: 'Bicara' },
+            { id: 'u2-l3', icon: '🏆', label: 'Evaluasi' },
+          ]
+        }
+      ];
+
+      const el = document.getElementById('tab-learn');
+      el.innerHTML = `
+        <div class="hero-banner">
+          <div style="z-index:1;">
+            <h2>${l.flag} ${l.name} · Level ${userLevel}</h2>
+            <p>Ayo jaga streak ${state.streak} harimu hari ini!</p>
+            <button class="btn btn-amber btn-sm" id="heroStartBtn" style="margin-top:10px;">▶ Lanjutkan Sesi</button>
+          </div>
+          <div class="mascot-wrap anim-float" style="z-index:1; flex-shrink:0;">${mascotSVG('happy', 84)}</div>
+        </div>
+
+        <div class="goal-mini-card card-hover">
+          <span style="font-size:1.7rem;">🎯</span>
+          <div class="goal-mini-text">
+            <strong>Target Harian: ${state.todayXp} / ${target} XP (${goalPct}%)</strong>
+            <div class="progress-track" style="height:11px;">
+              <div class="progress-fill coral" style="width:${goalPct}%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quick-actions-row">
+          <button class="mini-tile card-hover" id="qaSrs"><span class="t-ico">🗂️</span><span>${dueCount} Kartu Due</span></button>
+          <button class="mini-tile card-hover" id="qaAi"><span class="t-ico">🤖</span><span>AI Roleplay</span></button>
+          <button class="mini-tile card-hover" id="qaTest"><span class="t-ico">📝</span><span>Tes Level</span></button>
+        </div>
+
+        ${units.map((u, uIdx) => `
+          <div class="unit-header ${u.color}">
+            <div>
+              <h3>${u.title}</h3>
+              <span>${u.sub}</span>
+            </div>
+            <button class="btn btn-outline btn-sm" data-open-grammar="${uIdx}">📘 Panduan</button>
+          </div>
+          <div class="lesson-path">
+            ${u.nodes.map((n, nIdx) => {
+              const key = `${l.id}:${n.id}`;
+              const done = state.completedLessons[key];
+              const cls = done ? 'completed' : (uIdx === 1 && nIdx === 0 ? 'unlocked coral-node' : 'unlocked');
+              return `
+                <div class="path-node-wrap">
+                  <button class="path-node ${cls}" data-start-id="${n.id}" data-start-title="${n.label}">
+                    ${done ? '✓' : n.icon}
+                  </button>
+                  <div class="node-stars">${done ? '★'.repeat(done.stars) : ''}</div>
+                  <div class="node-label">${n.label}</div>
+                </div>`;
+            }).join('')}
+          </div>
+        `).join('')}`;
+
+      document.getElementById('heroStartBtn').onclick = () => startLesson('u1-l1', 'Dasar 1');
+      document.getElementById('qaSrs').onclick = () => setActiveTab('cards');
+      document.getElementById('qaAi').onclick = () => { practiceSubTab = 'ai'; setActiveTab('practice'); };
+      document.getElementById('qaTest').onclick = () => { practiceSubTab = 'test'; setActiveTab('practice'); };
+      el.querySelectorAll('[data-open-grammar]').forEach(b => {
+        b.onclick = () => { practiceSubTab = 'grammar'; setActiveTab('practice'); };
+      });
+      el.querySelectorAll('[data-start-id]').forEach(b => {
+        b.onclick = () => startLesson(b.dataset.startId, b.dataset.startTitle);
+      });
+    }
+
+    /* =====================================================================
+       9. TAB 2: SPACED REPETITION & 3D FLASHCARDS (SM-2 Style)
+       ===================================================================== */
+    function srsKey(langId, word) {
+      return `${langId}:${word}`;
+    }
+
+    function countDueCards(langId) {
+      const vocab = (LANGUAGES[langId] || LANGUAGES.en).vocab;
+      const now = Date.now();
+      return vocab.filter(v => {
+        const rec = state.srs[srsKey(langId, v.word)];
+        return !rec || rec.nextDue <= now;
+      }).length;
+    }
+
+    function rateFlashcard(langId, word, rating) {
+      const k = srsKey(langId, word);
+      const prev = state.srs[k] || { interval: 0, reps: 0 };
+      let intervalDays = 1;
+      if (rating === 'again') intervalDays = 0; // ulang hari ini
+      else if (rating === 'hard') intervalDays = Math.max(1, prev.interval ? Math.round(prev.interval * 1.2) : 1);
+      else if (rating === 'good') intervalDays = prev.interval ? Math.round(prev.interval * 2.2) : 3;
+      else if (rating === 'easy') intervalDays = prev.interval ? Math.round(prev.interval * 3.5) : 7;
+
+      state.srs[k] = {
+        interval: intervalDays,
+        reps: rating === 'again' ? 0 : prev.reps + 1,
+        nextDue: intervalDays === 0 ? Date.now() + 60 * 1000 : Date.now() + intervalDays * 86400000
+      };
+      state.xp += rating === 'again' ? 1 : 3;
+      state.todayXp += rating === 'again' ? 1 : 3;
+      saveState();
+      updateHeaderStats();
+      toast(intervalDays === 0 ? 'Akan diulang sebentar lagi!' : `Jadwal ulang: ${intervalDays} hari lagi (+3 XP)`);
+      playFx(rating === 'again' ? 'tap' : 'correct');
+      flashcardFlipped = false;
+      flashcardIndex = (flashcardIndex + 1) % currentLangObj().vocab.length;
+      renderCardsTab();
+    }
+
+    function renderCardsTab() {
+      const l = currentLangObj();
+      const vocab = l.vocab;
+      if (flashcardIndex >= vocab.length) flashcardIndex = 0;
+      const item = vocab[flashcardIndex];
+      const rec = state.srs[srsKey(l.id, item.word)];
+      const mastered = vocab.filter(v => (state.srs[srsKey(l.id, v.word)]?.interval || 0) >= 3).length;
+
+      const el = document.getElementById('tab-cards');
+      el.innerHTML = `
+        <div class="card">
+          <div class="card-title">
+            <span>🗂️ Flashcard Spaced Repetition</span>
+            <span class="tag tag-mint">${mastered}/${vocab.length} Dikuasai</span>
+          </div>
+          <p class="small-muted" style="margin:0 0 8px;">Ulangi kosakata pada interval optimal. Ketuk kartu untuk melihat arti &amp; contoh kalimat.</p>
+          <div class="progress-track" style="height:10px;">
+            <div class="progress-fill" style="width:${Math.round((mastered / vocab.length) * 100)}%"></div>
+          </div>
+        </div>
+
+        <div class="flashcard-stage ${flashcardFlipped ? 'flipped' : ''}" id="flashcardStage">
+          <div class="flashcard-inner">
+            <div class="flashcard-face">
+              <span class="tag tag-violet">Kartu ${flashcardIndex + 1} / ${vocab.length} · ${rec?.interval ? 'Interval ' + rec.interval + 'h' : 'Baru'}</span>
+              ${illusSVG(item.illus, 90)}
+              <div style="font-size:1.75rem; font-weight:900;">${item.word}</div>
+              <div class="small-muted">${item.phon}</div>
+              <button class="btn btn-sky btn-sm" id="fcAudioFront">🔊 Dengarkan</button>
+            </div>
+            <div class="flashcard-face flashcard-back">
+              <span class="tag tag-mint">Arti Bahasa Indonesia</span>
+              <div style="font-size:1.85rem; font-weight:900; color:var(--mint-dark);">${item.trans}</div>
+              <div class="example-box" style="width:100%; font-size:0.88rem;">
+                <div>${item.ex}</div>
+              </div>
+              <button class="btn btn-outline btn-sm" id="fcAudioBack">🔊 Ulangi Contoh</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="srs-grid">
+          <button class="btn btn-rose btn-sm" data-rate="again">Lupa<br/><span style="font-weight:700;opacity:.9">&lt;1m</span></button>
+          <button class="btn btn-coral btn-sm" data-rate="hard">Susah<br/><span style="font-weight:700;opacity:.9">1h</span></button>
+          <button class="btn btn-sky btn-sm" data-rate="good">Lumayan<br/><span style="font-weight:700;opacity:.9">3h</span></button>
+          <button class="btn btn-mint btn-sm" data-rate="easy">Mudah<br/><span style="font-weight:700;opacity:.9">7h</span></button>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>📋 Daftar Kosakata (${l.name})</span></div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${vocab.slice(0, 8).map((v, idx) => {
+              const r = state.srs[srsKey(l.id, v.word)];
+              return `
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 10px; background:var(--bg-muted); border-radius:14px;">
+                  <div style="display:flex; align-items:center; gap:10px; cursor:pointer;" data-jump-fc="${idx}">
+                    ${illusSVG(v.illus, 34)}
+                    <div>
+                      <div style="font-weight:900; font-size:0.92rem;">${v.word}</div>
+                      <div class="small-muted">${v.trans}</div>
+                    </div>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <span class="tag ${r?.interval >= 3 ? 'tag-mint' : 'tag-violet'}">${r?.interval ? r.interval + 'h' : 'Baru'}</span>
+                    <button class="icon-btn" style="width:34px;height:34px;font-size:0.9rem;" data-say-word="${escapeAttr(v.word)}">🔊</button>
+                  </div>
+                </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+
+      document.getElementById('flashcardStage').onclick = (e) => {
+        if (e.target.closest('button')) return;
+        playFx('tap');
+        flashcardFlipped = !flashcardFlipped;
+        e.currentTarget.classList.toggle('flipped', flashcardFlipped);
+      };
+      document.getElementById('fcAudioFront').onclick = () => speakText(item.word, l.bcp);
+      document.getElementById('fcAudioBack').onclick = () => speakText(item.ex, l.bcp);
+      el.querySelectorAll('[data-rate]').forEach(b => {
+        b.onclick = () => rateFlashcard(l.id, item.word, b.dataset.rate);
+      });
+      el.querySelectorAll('[data-jump-fc]').forEach(row => {
+        row.onclick = () => {
+          flashcardIndex = Number(row.dataset.jumpFc);
+          flashcardFlipped = false;
+          renderCardsTab();
+        };
+      });
+      el.querySelectorAll('[data-say-word]').forEach(b => {
+        b.onclick = () => speakText(b.dataset.sayWord, l.bcp);
+      });
+    }
+
+    /* =====================================================================
+       10. TAB 3: AI ROLEPLAY, TATA BAHASA, TES LEVEL & SERTIFIKAT, PAPAN SKOR
+       ===================================================================== */
+    function ensureChatInit() {
+      const rp = currentLangObj().roleplay;
+      if (!chatMessages.length || chatMessages[0].lang !== currentLangObj().id) {
+        chatMessages = [{
+          lang: currentLangObj().id,
+          role: 'ai',
+          text: rp.greeting,
+          trans: rp.greetingTrans,
+          tip: '💡 Ketik jawabanmu atau ketuk saran kalimat cepat di bawah!'
+        }];
+      }
+    }
+
+    function renderPracticeTab() {
+      const el = document.getElementById('tab-practice');
+      const l = currentLangObj();
+      el.innerHTML = `
+        <div class="sub-tabs">
+          <button class="sub-tab ${practiceSubTab === 'ai' ? 'active' : ''}" data-ptab="ai">🤖 AI Roleplay</button>
+          <button class="sub-tab ${practiceSubTab === 'grammar' ? 'active' : ''}" data-ptab="grammar">📘 Tata Bahasa</button>
+          <button class="sub-tab ${practiceSubTab === 'test' ? 'active' : ''}" data-ptab="test">📝 Tes &amp; Sertifikat</button>
+          <button class="sub-tab ${practiceSubTab === 'board' ? 'active' : ''}" data-ptab="board">🏆 Papan Skor</button>
+        </div>
+        <div id="practiceSubContent" style="display:flex; flex-direction:column; gap:14px;"></div>`;
+
+      el.querySelectorAll('[data-ptab]').forEach(b => {
+        b.onclick = () => {
+          playFx('tap');
+          practiceSubTab = b.dataset.ptab;
+          renderPracticeTab();
+        };
+      });
+
+      const sub = document.getElementById('practiceSubContent');
+      if (practiceSubTab === 'ai') renderAiRoleplay(sub, l);
+      else if (practiceSubTab === 'grammar') renderGrammarGuide(sub, l);
+      else if (practiceSubTab === 'test') renderPlacementAndCert(sub, l);
+      else renderLeaderboard(sub);
+    }
+
+    function renderAiRoleplay(container, l) {
+      ensureChatInit();
+      const rp = l.roleplay;
+      container.innerHTML = `
+        <div class="card">
+          <div class="card-title">
+            <span>${rp.title} · ${rp.partner}</span>
+            <button class="btn btn-outline btn-sm" id="resetChatBtn">↻ Ulang</button>
+          </div>
+          <p class="small-muted" style="margin:0 0 10px;">Latihan dialog interaktif tanpa harus janjian tutor. Lengkap dengan audio &amp; umpan balik otomatis.</p>
+          <div class="chat-box" id="chatBox">
+            ${chatMessages.map((m, idx) => `
+              <div class="chat-msg ${m.role}">
+                <div>${m.text} ${m.role === 'ai' ? `<button class="icon-btn" style="display:inline-grid;width:26px;height:26px;font-size:.75rem;margin-left:4px;vertical-align:middle;" data-chat-say="${idx}">🔊</button>` : ''}</div>
+                ${m.trans ? `<span class="chat-trans">${m.trans}</span>` : ''}
+                ${m.tip ? `<span class="chat-tip">${m.tip}</span>` : ''}
+              </div>
+            `).join('')}
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin:10px 0;">
+            ${rp.suggestions.map(s => `<button class="btn btn-outline btn-sm" data-sugg="${escapeAttr(s)}">${s}</button>`).join('')}
+          </div>
+          <div class="input-row">
+            <input class="text-input" id="chatInput" placeholder="Ketik balasan dalam ${l.name}..." />
+            <button class="btn btn-primary btn-sm" id="chatSendBtn" style="padding:12px 16px;">Kirim</button>
+          </div>
+        </div>`;
+
+      const box = document.getElementById('chatBox');
+      box.scrollTop = box.scrollHeight;
+
+      const sendMsg = (txt) => {
+        const clean = txt.trim();
+        if (!clean) return;
+        playFx('tap');
+        chatMessages.push({ lang: l.id, role: 'user', text: clean });
+        const low = clean.toLowerCase();
+        const hit = rp.replies.find(r => r.keys.some(k => low.includes(k.toLowerCase()))) || rp.fallback;
+        setTimeout(() => {
+          chatMessages.push({ lang: l.id, role: 'ai', text: hit.text, trans: hit.trans, tip: hit.tip });
+          state.xp += 4;
+          state.todayXp += 4;
+          saveState();
+          updateHeaderStats();
+          renderAiRoleplay(container, l);
+          speakText(hit.text, l.bcp);
+        }, 420);
+        renderAiRoleplay(container, l);
+      };
+
+      document.getElementById('chatSendBtn').onclick = () => sendMsg(document.getElementById('chatInput').value);
+      document.getElementById('chatInput').onkeydown = (e) => { if (e.key === 'Enter') sendMsg(e.target.value); };
+      document.getElementById('resetChatBtn').onclick = () => { chatMessages = []; renderAiRoleplay(container, l); };
+      container.querySelectorAll('[data-sugg]').forEach(b => b.onclick = () => sendMsg(b.dataset.sugg));
+      container.querySelectorAll('[data-chat-say]').forEach(b => {
+        b.onclick = () => speakText(chatMessages[Number(b.dataset.chatSay)].text, l.bcp);
+      });
+    }
+
+    function renderGrammarGuide(container, l) {
+      container.innerHTML = `
+        <div class="card">
+          <div class="card-title">
+            <span>📘 Panduan Tata Bahasa · ${l.flag} ${l.name}</span>
+          </div>
+          <p class="small-muted" style="margin:0 0 12px;">Pahami aturan kalimat, konteks pemakaian frasa, dan dengarkan ringkasan audio.</p>
+          <button class="btn btn-sky btn-sm" id="btnGrammarAudioSummary" style="margin-bottom:12px;">🎧 Putar Ringkasan Audio</button>
+          ${l.grammar.map((g, i) => `
+            <div class="grammar-item">
+              <button class="grammar-head" data-gidx="${i}">
+                <span>${g.title}</span><span>▾</span>
+              </button>
+              <div class="grammar-body ${i === 0 ? '' : 'hidden'}" id="gbody-${i}">
+                <div>${g.desc}</div>
+                <div class="example-box">
+                  ${g.ex}
+                  <button class="icon-btn" style="float:right;width:28px;height:28px;font-size:.8rem;" data-say-ex="${escapeAttr(g.ex)}">🔊</button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>`;
+
+      document.getElementById('btnGrammarAudioSummary').onclick = () => {
+        const text = l.grammar.map(g => `${g.title}. ${g.desc}`).join(' ');
+        speakText(text, 'id-ID', 1.0);
+      };
+      container.querySelectorAll('[data-gidx]').forEach(b => {
+        b.onclick = () => {
+          playFx('tap');
+          document.getElementById('gbody-' + b.dataset.gidx).classList.toggle('hidden');
+        };
+      });
+      container.querySelectorAll('[data-say-ex]').forEach(b => {
+        b.onclick = () => speakText(b.dataset.sayEx, l.bcp);
+      });
+    }
+
+    function renderPlacementAndCert(container, l) {
+      const level = state.levelByLang[l.id] || 'Belum Dites';
+      container.innerHTML = `
+        <div class="card">
+          <div class="card-title">
+            <span>📝 Tes Penempatan Level</span>
+            <span class="tag tag-violet">${l.flag} ${level}</span>
+          </div>
+          <p class="small-muted" style="margin:0 0 12px;">Ukur kemampuanmu dalam ${l.name} untuk langsung mengetahui estimasi level CEFR (A1–B2).</p>
+          <button class="btn btn-primary btn-block" id="btnStartPlacement">Mulai Tes Penempatan (${l.placement.length} Soal)</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>🎓 Sertifikat Pencapaian</span></div>
+          <div class="cert-preview">
+            <div style="font-size:0.75rem; font-weight:900; color:var(--primary); letter-spacing:0.12em;">SERTIFIKAT LUMALINGO</div>
+            <div style="font-size:1.35rem; font-weight:900; margin:6px 0;">${state.user.name}</div>
+            <div class="small-muted">Telah aktif mempelajari <strong>${l.flag} ${l.name}</strong></div>
+            <div style="margin:10px 0;"><span class="tag tag-mint">Level: ${state.levelByLang[l.id] || 'A1 Pemula'} · ${state.xp} XP</span></div>
+            <div style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">Diterbitkan: ${new Date().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' })}</div>
+          </div>
+          <button class="btn btn-mint btn-block" id="btnDownloadCert" style="margin-top:12px;">⬇️ Unduh Sertifikat (PNG)</button>
+        </div>`;
+
+      document.getElementById('btnStartPlacement').onclick = () => openPlacementModal(l);
+      document.getElementById('btnDownloadCert').onclick = () => downloadCertificatePNG(l);
+    }
+
+    function openPlacementModal(l) {
+      let idx = 0, score = 0;
+      const renderStep = () => {
+        const q = l.placement[idx];
+        openModal(`
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span class="tag tag-violet">Tes Level · ${idx + 1}/${l.placement.length}</span>
+            <button class="icon-btn" style="width:32px;height:32px;" id="closePlBtn">✕</button>
+          </div>
+          <h3 style="margin:0 0 14px; font-weight:900;">${q.q}</h3>
+          <div class="text-options">
+            ${q.opts.map((opt, i) => `<button class="text-opt" data-pi="${i}">${opt}</button>`).join('')}
+          </div>
+        `);
+        document.getElementById('closePlBtn').onclick = closeModal;
+        document.querySelectorAll('[data-pi]').forEach(btn => {
+          btn.onclick = () => {
+            if (Number(btn.dataset.pi) === q.a) { score++; playFx('correct'); }
+            else playFx('wrong');
+            idx++;
+            if (idx < l.placement.length) renderStep();
+            else {
+              const ratio = score / l.placement.length;
+              const lvl = ratio >= 0.9 ? 'B2 Menengah Atas' : ratio >= 0.7 ? 'B1 Menengah' : ratio >= 0.4 ? 'A2 Dasar Lanjut' : 'A1 Pemula';
+              state.levelByLang[l.id] = lvl;
+              state.xp += 25;
+              saveState();
+              updateHeaderStats();
+              fireConfetti();
+              openModal(`
+                <div style="text-align:center;">
+                  ${mascotSVG('celebrate', 100)}
+                  <h2 style="margin:6px 0;">Level Kamu: ${lvl}!</h2>
+                  <p class="small-muted">Skor ${score} dari ${l.placement.length} benar · Bonus <strong>+25 XP</strong></p>
+                  <button class="btn btn-primary btn-block" id="finishPlBtn" style="margin-top:12px;">Mantap, Selesai!</button>
+                </div>
+              `);
+              document.getElementById('finishPlBtn').onclick = () => {
+                closeModal();
+                renderPracticeTab();
+              };
+            }
+          };
+        });
+      };
+      renderStep();
+    }
+
+    function downloadCertificatePNG(l) {
+      const c = document.createElement('canvas');
+      c.width = 960; c.height = 600;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#f8f6ff';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.strokeStyle = '#6C5CE7';
+      ctx.lineWidth = 14;
+      ctx.strokeRect(26, 26, c.width - 52, c.height - 52);
+      ctx.strokeStyle = '#FF6B4A';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(46, 46, c.width - 92, c.height - 92);
+
+      ctx.fillStyle = '#6C5CE7';
+      ctx.font = 'bold 28px Nunito, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('LUMALINGO · SERTIFIKAT PENCAPAIAN', 480, 140);
+
+      ctx.fillStyle = '#221C42';
+      ctx.font = 'bold 58px Nunito, sans-serif';
+      ctx.fillText(state.user.name, 480, 270);
+
+      ctx.fillStyle = '#554E75';
+      ctx.font = '28px Nunito, sans-serif';
+      ctx.fillText(`Telah menunjukkan dedikasi luar biasa belajar ${l.name}`, 480, 345);
+
+      ctx.fillStyle = '#009C76';
+      ctx.font = 'bold 30px Nunito, sans-serif';
+      ctx.fillText(`Level: ${state.levelByLang[l.id] || 'A1 Pemula'}   •   ${state.xp} XP   •   Streak ${state.streak} Hari`, 480, 420);
+
+      ctx.fillStyle = '#8F88B0';
+      ctx.font = '22px Nunito, sans-serif';
+      ctx.fillText(`Diterbitkan pada ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`, 480, 500);
+
+      const link = document.createElement('a');
+      link.download = `Sertifikat-LumaLingo-${l.id}.png`;
+      link.href = c.toDataURL('image/png');
+      link.click();
+      toast('Sertifikat PNG berhasil diunduh! 🎓');
+    }
+
+    function renderLeaderboard(container) {
+      const rivals = [
+        { name: 'Raka Pratama', av: '🦁', col: '#FF6B4A', xp: 290 },
+        { name: 'Siti Rahma', av: '🦊', col: '#00C99A', xp: 215 },
+        { name: 'Kevin Wijaya', av: '🐼', col: '#1CB0F6', xp: 145 },
+        { name: 'Dina Lestari', av: '🐰', col: '#FFB829', xp: 90 },
+        { name: state.user.name + ' (Kamu)', av: state.user.avatar, col: '#6C5CE7', xp: state.xp, me: true }
+      ].sort((a, b) => b.xp - a.xp);
+
+      container.innerHTML = `
+        <div class="card">
+          <div class="card-title"><span>🏆 Liga Safir · Papan Skor Mingguan</span></div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            ${rivals.map((r, i) => `
+              <div class="lb-row ${r.me ? 'me' : ''}">
+                <div class="lb-rank">${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}</div>
+                <div class="avatar-circle" style="background:${r.col};">${r.av}</div>
+                <div style="flex:1; font-weight:900;">${r.name}</div>
+                <div style="font-weight:900; color:var(--primary);">${r.xp} XP</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span>🕒 Riwayat Kuis Terakhir</span></div>
+          ${state.quizHistory.length ? state.quizHistory.map(h => `
+            <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1.5px solid #f2effa; font-size:0.88rem; font-weight:700;">
+              <span>${h.title}<br/><span class="small-muted">${h.date}</span></span>
+              <span style="text-align:right; color:var(--mint-dark);">+${h.xp} XP<br/><span class="small-muted">${h.acc}% akurasi</span></span>
+            </div>
+          `).join('') : `<p class="small-muted" style="margin:0;">Belum ada riwayat kuis. Selesaikan pelajaran pertamamu!</p>`}
+        </div>`;
+    }
+
+    /* =====================================================================
+       11. TAB 4: KOMUNITAS & KOREKSI SESAMA PEMBELAJAR
+       ===================================================================== */
+    function renderCommunityTab() {
+      const l = currentLangObj();
+      const el = document.getElementById('tab-community');
+      el.innerHTML = `
+        <div class="card">
+          <div class="card-title"><span>💬 Tanya &amp; Minta Koreksi Native</span></div>
+          <textarea class="text-area" id="commPostInput" rows="2" placeholder="Tulis kalimat dalam ${l.name} untuk dikoreksi sesama pembelajar..."></textarea>
+          <div style="display:flex; gap:8px; margin-top:10px;">
+            <button class="btn btn-outline btn-sm" id="commVoiceNoteBtn">🎙️ Tambah Voice Note</button>
+            <button class="btn btn-primary btn-sm" id="commSendPostBtn" style="margin-left:auto;">Kirim Post</button>
+          </div>
+          <div id="voicePreview" class="hidden" style="margin-top:8px; font-size:0.8rem; font-weight:800; color:var(--coral-dark);">🎙️ Catatan suara (0:06) terlampir siap dikirim!</div>
+        </div>
+
+        ${state.posts.map((p, idx) => `
+          <div class="post-card card-hover">
+            <div class="post-author">
+              <div class="avatar-circle" style="background:${p.color};">${p.avatar}</div>
+              <div style="flex:1;">
+                <div style="font-weight:900; font-size:0.94rem;">${p.author}</div>
+                <div class="small-muted">${LANGUAGES[p.lang]?.flag || '🌐'} ${LANGUAGES[p.lang]?.name || ''} · ${p.time}</div>
+              </div>
+              <button class="icon-btn" style="width:34px;height:34px;font-size:.85rem;" data-say-post="${idx}">🔊</button>
+            </div>
+            <div style="font-weight:700; font-size:0.94rem; line-height:1.45;">${p.text}</div>
+            ${p.voice ? `
+              <div style="display:flex; align-items:center; gap:10px; background:var(--coral-light); padding:8px 12px; border-radius:14px;">
+                <button class="btn btn-coral btn-sm" data-play-vn="${idx}">▶</button>
+                <div class="wave-bars" style="flex:1;"><span></span><span></span><span></span><span></span><span></span></div>
+                <span class="small-muted">${p.dur || '0:06'}</span>
+              </div>` : ''}
+            ${p.correction ? `<div class="correction-box">✏️ Koreksi: ${p.correction}</div>` : ''}
+            <div style="display:flex; gap:8px; align-items:center;">
+              <button class="btn ${p.liked ? 'btn-rose' : 'btn-outline'} btn-sm" data-like-post="${idx}">❤️ ${p.likes}</button>
+              <button class="btn btn-outline btn-sm" data-correct-post="${idx}">✏️ Beri Koreksi</button>
+            </div>
+          </div>
+        `).join('')}`;
+
+      let hasVoice = false;
+      document.getElementById('commVoiceNoteBtn').onclick = () => {
+        playFx('tap');
+        hasVoice = !hasVoice;
+        document.getElementById('voicePreview').classList.toggle('hidden', !hasVoice);
+      };
+
+      document.getElementById('commSendPostBtn').onclick = () => {
+        const txt = document.getElementById('commPostInput').value.trim();
+        if (!txt) { toast('Tulis kalimat dulu ya!'); return; }
+        state.posts.unshift({
+          id: 'p' + Date.now(),
+          author: state.user.name,
+          avatar: state.user.avatar,
+          color: '#6C5CE7',
+          lang: l.id,
+          time: 'Baru saja',
+          text: txt,
+          correction: '',
+          likes: 0,
+          liked: false,
+          voice: hasVoice,
+          dur: '0:06'
+        });
+        state.xp += 5;
+        saveState();
+        updateHeaderStats();
+        toast('Post terkirim ke komunitas! +5 XP');
+        playFx('correct');
+        renderCommunityTab();
+      };
+
+      el.querySelectorAll('[data-like-post]').forEach(b => {
+        b.onclick = () => {
+          const p = state.posts[Number(b.dataset.likePost)];
+          p.liked = !p.liked;
+          p.likes += p.liked ? 1 : -1;
+          saveState();
+          playFx('tap');
+          renderCommunityTab();
+        };
+      });
+
+      el.querySelectorAll('[data-say-post], [data-play-vn]').forEach(b => {
+        b.onclick = () => {
+          const idx = Number(b.dataset.sayPost ?? b.dataset.playVn);
+          const p = state.posts[idx];
+          speakText(p.text, LANGUAGES[p.lang]?.bcp || 'id-ID');
+        };
+      });
+
+      el.querySelectorAll('[data-correct-post]').forEach(b => {
+        b.onclick = () => {
+          const idx = Number(b.dataset.correctPost);
+          const p = state.posts[idx];
+          openModal(`
+            <h3 style="margin:0 0 8px; font-weight:900;">✏️ Beri Koreksi untuk ${p.author}</h3>
+            <p class="small-muted" style="margin:0 0 10px;">"${p.text}"</p>
+            <textarea class="text-area" id="corrInput" rows="3" placeholder="Tulis saran perbaikan kalimat atau tips..."></textarea>
+            <div style="display:flex; gap:8px; margin-top:12px;">
+              <button class="btn btn-outline btn-block" id="cancelCorr">Batal</button>
+              <button class="btn btn-mint btn-block" id="saveCorr">Kirim (+5 XP)</button>
+            </div>
+          `);
+          document.getElementById('cancelCorr').onclick = closeModal;
+          document.getElementById('saveCorr').onclick = () => {
+            const val = document.getElementById('corrInput').value.trim();
+            if (!val) return;
+            p.correction = val;
+            state.xp += 5;
+            saveState();
+            updateHeaderStats();
+            closeModal();
+            toast('Koreksi tersimpan! Terima kasih membantu! +5 XP');
+            renderCommunityTab();
+          };
+        };
+      });
+    }
+
+    /* =====================================================================
+       12. TAB 5: PROFIL, OAUTH, NOTIFIKASI, DATABASE & CROSS-DEVICE SYNC
+       ===================================================================== */
+    function renderProfileTab() {
+      const el = document.getElementById('tab-profile');
+      const maxBar = Math.max(20, ...state.weeklyXp);
+      const dayLbls = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+      const completedCount = Object.keys(state.completedLessons).length;
+      const syncCode = generateSyncCode();
+
+      el.innerHTML = `
+        <div class="card" style="text-align:center;">
+          <div class="avatar-circle" style="width:74px;height:74px;font-size:2.2rem;margin:0 auto 10px;background:linear-gradient(135deg,var(--primary),var(--coral));">${state.user.avatar}</div>
+          <h2 style="margin:0; font-size:1.35rem; font-weight:900;">${state.user.name}</h2>
+          <div class="small-muted" style="margin:4px 0 12px;">
+            ${state.user.provider === 'google' ? '🟢 Masuk via Google OAuth' : state.user.provider === 'apple' ? '⚫ Masuk via Apple ID' : '👤 Mode Tamu Lokal'}
+            ${state.user.email ? `· ${state.user.email}` : ''}
+          </div>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" id="profOauthBtn">🔐 Login Google / Apple</button>
+            <button class="btn btn-outline btn-sm" id="profEditBtn">✏️ Edit Profil</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>📊 Statistik Progres Mingguan</span></div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center; margin-bottom:10px;">
+            <div style="background:var(--amber-light); padding:10px; border-radius:14px;">
+              <div style="font-size:1.25rem; font-weight:900; color:#9c6500;">${state.xp}</div>
+              <div class="small-muted">Total XP</div>
+            </div>
+            <div style="background:var(--coral-light); padding:10px; border-radius:14px;">
+              <div style="font-size:1.25rem; font-weight:900; color:var(--coral-dark);">${state.streak}</div>
+              <div class="small-muted">Streak Hari</div>
+            </div>
+            <div style="background:var(--mint-light); padding:10px; border-radius:14px;">
+              <div style="font-size:1.25rem; font-weight:900; color:var(--mint-dark);">${completedCount}</div>
+              <div class="small-muted">Pelajaran</div>
+            </div>
+          </div>
+          <div class="mini-bars">
+            ${state.weeklyXp.map((v, i) => `
+              <div class="mini-bar-col">
+                <div class="mini-bar-fill" style="height:${Math.round((v / maxBar) * 86)}%" title="${v} XP"></div>
+                <div class="mini-bar-lbl">${dayLbls[i]}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>🔄 Sinkronisasi Lintas Perangkat</span>
+            <span class="tag tag-mint">Tersimpan</span>
+          </div>
+          <p class="small-muted" style="margin:0 0 10px;">Status: <strong>${state.lastSyncedAt}</strong>. Salin <em>Sync Code</em> ini untuk lanjut belajar dari HP ke laptop tanpa mengulang!</p>
+          <div class="input-row" style="margin-bottom:10px;">
+            <input class="text-input" id="syncCodeDisplay" value="${syncCode}" readonly style="font-size:0.78rem;" />
+            <button class="btn btn-sky btn-sm" id="copySyncBtn">Salin</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline btn-sm" style="flex:1;" id="importSyncBtn">📥 Impor Kode</button>
+            <button class="btn btn-outline btn-sm" style="flex:1;" id="exportJsonBtn">💾 Backup JSON</button>
+          </div>
+          <div class="small-muted" style="margin-top:8px;">*Catatan: Demo ini menyimpan data permanen di database lokal browser (<code>localStorage</code>). Untuk produksi multi-perangkat otomatis real-time, tinggal hubungkan ke Firebase Auth/Firestore atau Supabase.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>⚙️ Pengaturan &amp; Pengingat</span></div>
+          <div class="switch-row">
+            <span>🔊 Efek Suara Interaktif</span>
+            <button class="toggle-btn ${state.soundOn ? 'on' : ''}" id="toggleSound"></button>
+          </div>
+          <div class="switch-row">
+            <span>🔔 Notifikasi Pengingat Harian</span>
+            <button class="toggle-btn ${state.remindersOn ? 'on' : ''}" id="toggleReminder"></button>
+          </div>
+          <div class="switch-row">
+            <span>🎯 Target Harian (${state.dailyGoalMin} menit)</span>
+            <button class="btn btn-outline btn-sm" id="changeGoalBtn">Ubah</button>
+          </div>
+          <div class="switch-row">
+            <span>🧹 Reset Data Lokal</span>
+            <button class="btn btn-rose btn-sm" id="resetDataBtn">Reset</button>
+          </div>
+        </div>`;
+
+      document.getElementById('profOauthBtn').onclick = () => showOAuthModal('manage');
+      document.getElementById('profEditBtn').onclick = () => showManualProfileModal(false);
+      document.getElementById('copySyncBtn').onclick = () => {
+        navigator.clipboard?.writeText(syncCode).catch(() => {});
+        toast('Sync Code disalin! Tempel di perangkat lain 🔄');
+      };
+      document.getElementById('importSyncBtn').onclick = () => {
+        openModal(`
+          <h3 style="margin:0 0 8px; font-weight:900;">📥 Impor Progres Lintas Perangkat</h3>
+          <p class="small-muted" style="margin:0 0 10px;">Tempel Sync Code dari HP/laptop lamamu untuk menyamakan XP, streak, dan flashcard.</p>
+          <textarea class="text-area" id="importCodeInput" rows="3" placeholder="Tempel Sync Code di sini..."></textarea>
+          <div style="display:flex; gap:8px; margin-top:12px;">
+            <button class="btn btn-outline btn-block" id="cancelImp">Batal</button>
+            <button class="btn btn-mint btn-block" id="confirmImp">Sinkronkan</button>
+          </div>
+        `);
+        document.getElementById('cancelImp').onclick = closeModal;
+        document.getElementById('confirmImp').onclick = () => {
+          try {
+            const raw = document.getElementById('importCodeInput').value.trim();
+            const decoded = JSON.parse(decodeURIComponent(escape(atob(raw))));
+            state = { ...state, ...decoded, lastSyncedAt: 'Baru saja (Sinkronisasi Kode)' };
+            saveState();
+            updateHeaderStats();
+            closeModal();
+            toast('Progres berhasil disinkronkan! 🎉');
+            renderProfileTab();
+          } catch {
+            toast('Kode sinkronisasi tidak valid!');
+          }
+        };
+      };
+      document.getElementById('exportJsonBtn').onclick = () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `lumalingo-backup-${todayISO()}.json`;
+        a.click();
+        toast('Backup JSON diunduh! 💾');
+      };
+      document.getElementById('toggleSound').onclick = () => {
+        state.soundOn = !state.soundOn; saveState(); renderProfileTab();
+      };
+      document.getElementById('toggleReminder').onclick = async () => {
+        state.remindersOn = !state.remindersOn;
+        if (state.remindersOn && 'Notification' in window && Notification.permission === 'default') {
+          try { await Notification.requestPermission(); } catch {}
+        }
+        saveState();
+        toast(state.remindersOn ? 'Pengingat harian diaktifkan! 🔔' : 'Pengingat dinonaktifkan');
+        renderProfileTab();
+      };
+      document.getElementById('changeGoalBtn').onclick = () => showScreen('goal');
+      document.getElementById('resetDataBtn').onclick = () => {
+        if (confirm('Yakin ingin menghapus semua progres belajar di browser ini?')) {
+          localStorage.removeItem(STORAGE_KEY);
+          state = structuredClone(DEFAULT_STATE);
+          showScreen('welcome');
+        }
+      };
+    }
+
+    function generateSyncCode() {
+      try {
+        const payload = {
+          lang: state.lang, xp: state.xp, streak: state.streak,
+          todayXp: state.todayXp, completedLessons: state.completedLessons,
+          levelByLang: state.levelByLang, srs: state.srs, user: state.user
+        };
+        return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      } catch {
+        return '';
+      }
+    }
+
+    /* =====================================================================
+       13. OAUTH, PROFILE & HEARTS MODALS
+       ===================================================================== */
+    function handleOAuth(provider, goApp = false) {
+      playFx('correct');
+      const label = provider === 'google' ? 'Google' : 'Apple';
+      state.user = {
+        name: provider === 'google' ? 'Alex Pratama' : 'Alex Apple',
+        email: provider === 'google' ? 'alex.pratama@gmail.com' : 'alex@privaterelay.appleid.com',
+        provider,
+        avatar: provider === 'google' ? '🌟' : '🍎'
+      };
+      state.lastSyncedAt = `Tersinkron via ${label} (Demo)`;
+      saveState();
+      closeModal();
+      toast(`Berhasil masuk dengan ${label}!`);
+      if (goApp || !state.onboarded) {
+        state.onboarded = true;
+        saveState();
+        showScreen('app');
+      } else {
+        renderProfileTab();
+      }
+    }
+
+    function showOAuthModal() {
+      openModal(`
+        <div style="text-align:center; margin-bottom:14px;">
+          ${mascotSVG('excited', 86)}
+          <h3 style="margin:6px 0 4px; font-weight:900;">Masuk Sekali Klik</h3>
+          <p class="small-muted" style="margin:0;">Simpan XP, streak, dan sinkronkan lintas perangkat tanpa hafal password baru.</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button class="btn btn-google btn-block" id="mGoogle">Lanjutkan dengan Google</button>
+          <button class="btn btn-apple btn-block" id="mApple">Lanjutkan dengan Apple</button>
+          <button class="btn btn-outline btn-block" id="mManual">Buat / Edit Profil Manual</button>
+          <button class="btn btn-ghost btn-block" id="mClose">Tutup</button>
+        </div>
+        <p class="small-muted" style="margin:10px 0 0; text-align:center; font-size:0.74rem;">*OAuth berjalan dalam mode simulasi lokal. Sambungkan client ID Google/Apple via Firebase/Supabase untuk produksi.</p>
+      `);
+      document.getElementById('mGoogle').onclick = () => handleOAuth('google', true);
+      document.getElementById('mApple').onclick = () => handleOAuth('apple', true);
+      document.getElementById('mManual').onclick = () => showManualProfileModal(false);
+      document.getElementById('mClose').onclick = closeModal;
+    }
+
+    function showManualProfileModal(goAppAfter) {
+      const avatars = ['🦉', '🦊', '🐱', '🐼', '🦁', '🚀', '🌸', '⚡'];
+      let chosenAv = state.user.avatar;
+      openModal(`
+        <h3 style="margin:0 0 10px; font-weight:900;">✨ Atur Profil Kamu</h3>
+        <label class="small-muted">Nama Tampilan</label>
+        <input class="text-input" id="profNameIn" value="${escapeAttr(state.user.name)}" style="margin:4px 0 10px;" />
+        <label class="small-muted">Email (opsional)</label>
+        <input class="text-input" id="profEmailIn" value="${escapeAttr(state.user.email)}" placeholder="nama@email.com" style="margin:4px 0 12px;" />
+        <label class="small-muted">Pilih Avatar</label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 14px;" id="avPicker">
+          ${avatars.map(a => `<button class="icon-btn" style="font-size:1.3rem; ${a === chosenAv ? 'border-color:var(--primary);background:var(--primary-light);' : ''}" data-av="${a}">${a}</button>`).join('')}
+        </div>
+        <button class="btn btn-primary btn-block" id="saveProfBtn">Simpan Profil</button>
+      `);
+      document.querySelectorAll('#avPicker [data-av]').forEach(b => {
+        b.onclick = () => {
+          chosenAv = b.dataset.av;
+          document.querySelectorAll('#avPicker [data-av]').forEach(x => { x.style.borderColor = ''; x.style.background = ''; });
+          b.style.borderColor = 'var(--primary)'; b.style.background = 'var(--primary-light)';
+        };
+      });
+      document.getElementById('saveProfBtn').onclick = () => {
+        state.user.name = document.getElementById('profNameIn').value.trim() || 'Pembelajar Luma';
+        state.user.email = document.getElementById('profEmailIn').value.trim();
+        state.user.avatar = chosenAv;
+        saveState();
+        closeModal();
+        toast('Profil disimpan! ✨');
+        if (goAppAfter) showScreen('app');
+        else renderProfileTab();
+      };
+    }
+
+    function showHeartsModal() {
+      openModal(`
+        <div style="text-align:center;">
+          <div style="font-size:3rem;">❤️</div>
+          <h3 style="margin:6px 0; font-weight:900;">Nyawa: ${state.hearts} / 5</h3>
+          <p class="small-muted">Setiap jawaban salah mengurangi 1 nyawa. Latihan flashcard atau isi ulang gratis sekarang!</p>
+          <button class="btn btn-rose btn-block" id="refillHeartsBtn" style="margin-top:12px;">❤️ Isi Ulang Penuh (Gratis)</button>
+          <button class="btn btn-ghost btn-block" id="closeHeartsBtn" style="margin-top:6px;">Tutup</button>
+        </div>
+      `);
+      document.getElementById('refillHeartsBtn').onclick = () => {
+        state.hearts = 5;
+        saveState();
+        updateHeaderStats();
+        closeModal();
+        toast('Nyawa terisi penuh 5/5! Semangat belajar! ❤️');
+      };
+      document.getElementById('closeHeartsBtn').onclick = closeModal;
+    }
+
+    function openQuickLangModal() {
+      openModal(`
+        <h3 style="margin:0 0 10px; font-weight:900;">🌐 Ganti Bahasa Belajar</h3>
+        <div class="lang-list" id="modalLangList" style="max-height:60dvh;"></div>
+      `);
+      renderLangPicker('modalLangList', state.lang, (code) => {
+        state.lang = code;
+        chatMessages = [];
+        flashcardIndex = 0;
+        flashcardFlipped = false;
+        saveState();
+        updateHeaderStats();
+        closeModal();
+        toast(`Berpindah ke ${LANGUAGES[code].flag} ${LANGUAGES[code].name}`);
+        renderActiveTab();
+      });
+    }
+
+    function escapeAttr(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;');
+    }
+
+    /* =====================================================================
+       14. BOOTSTRAP EVENT BINDINGS
+       ===================================================================== */
+    function init() {
+      initMascots();
+      setupOnboarding();
+
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => setActiveTab(btn.dataset.nav));
+      });
+      document.getElementById('topLangBtn').onclick = openQuickLangModal;
+      document.getElementById('sideLangBtn').onclick = openQuickLangModal;
+      document.getElementById('sideOnboardBtn').onclick = () => showScreen('welcome');
+      document.getElementById('topHeartsBtn').onclick = showHeartsModal;
+      document.getElementById('topStreakBtn').onclick = () => toast(`🔥 Streak aktif: ${state.streak} hari berturut-turut!`);
+      document.getElementById('topXpBtn').onclick = () => toast(`⚡ Total XP: ${state.xp} (Hari ini: ${state.todayXp} XP)`);
+
+      if (state.onboarded) {
+        showScreen('app');
+      } else {
+        showScreen('welcome');
+      }
+    }
+
+    init();
+  })();
+  </script>
+</body>
+</html>
+```
+
